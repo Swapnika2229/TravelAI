@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelAI — Intelligent Travel Planning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="#" onclick="location.reload()">
+        <span class="brand-icon">✈</span>
+        <span>Travel<span>AI</span></span>
+    </a>
+    <button class="ask-btn" onclick="openChat()">Ask AI <span>↗</span></button>
+</header>
+
+<main>
+<section class="hero">
+    <div class="eyebrow">AI-POWERED TRAVEL INTELLIGENCE</div>
+    <h1>Travel smarter.<br><span>Experience more.</span></h1>
+    <p>Your intelligent travel companion for discovering destinations, planning journeys, managing budgets and staying safe.</p>
+    <button class="primary-btn" onclick="scrollToPlanner()">Start Planning <span>→</span></button>
+    <div class="hero-stats">
+        <div><strong>20+</strong><small>Indian destinations</small></div>
+        <div><strong>8</strong><small>Planning intelligence layers</small></div>
+        <div><strong>1</strong><small>Personalized trip workspace</small></div>
+    </div>
+</section>
+
+<section id="planner" class="planner-shell">
+    <div class="section-label">PERSONALIZED TRAVEL PLANNER</div>
+    <h2>Let's plan a trip <span>made for you.</span></h2>
+    <p class="section-subtitle">Tell TravelAI how you like to travel. The planning engine will build the experience around you.</p>
+
+    <div class="steps">
+        <div class="step active" id="stepIndicator1"><b>01</b><span>Travel Style</span></div>
+        <div class="step" id="stepIndicator2"><b>02</b><span>Trip Details</span></div>
+        <div class="step" id="stepIndicator3"><b>03</b><span>AI Discovery</span></div>
+    </div>
+
+    <div id="step1" class="planner-card">
+        <label class="form-label">WHO ARE YOU TRAVELLING WITH?</label>
+        <div class="companion-grid">
+            <button class="companion" onclick="selectCompanion(this,'Solo')"><span>🧭</span><b>Solo</b><small>My own adventure</small></button>
+            <button class="companion" onclick="selectCompanion(this,'Friends')"><span>👥</span><b>Friends</b><small>Shared experiences</small></button>
+            <button class="companion" onclick="selectCompanion(this,'Family')"><span>🏡</span><b>Family</b><small>Quality time together</small></button>
+            <button class="companion" onclick="selectCompanion(this,'Partner')"><span>♥</span><b>Partner</b><small>Something memorable</small></button>
+            <button class="companion" onclick="selectCompanion(this,'Business')"><span>💼</span><b>Business</b><small>Work and explore</small></button>
+        </div>
+
+        <div id="experienceSection" class="hidden">
+            <label class="form-label">WHAT KIND OF EXPERIENCE DO YOU WANT?</label>
+            <div id="experienceGrid" class="experience-grid"></div>
+        </div>
+
+        <div class="destination-mode">
+            <label class="form-label">DESTINATION</label>
+            <div class="mode-grid">
+                <button id="knownMode" class="mode-card" onclick="chooseDestinationMode('known')"><b>I know my destination</b><small>Build a plan for a place I have chosen</small></button>
+                <button id="decideMode" class="mode-card" onclick="chooseDestinationMode('decide')"><b>Help me decide</b><small>Discover destinations that match my profile</small></button>
+            </div>
+            <div id="knownDestinationBox" class="known-destination hidden">
+                <label class="form-label">WHERE DO YOU WANT TO GO?</label>
+                <input id="destinationInput" placeholder="Example: Goa">
+            </div>
+        </div>
+
+        <button class="wide-btn" onclick="continueToStep2()">Continue to trip details <span>→</span></button>
+    </div>
+
+    <div id="step2" class="planner-card hidden">
+        <div class="card-heading">
+            <div><div class="section-label">TRIP DETAILS</div><h3>Build your trip profile.</h3></div>
+            <button class="back-btn" onclick="backToStep1()">← Back</button>
+        </div>
+
+        <div class="form-grid">
+            <div class="field"><label>Starting city</label><input id="origin" placeholder="Hyderabad"></div>
+            <div class="field"><label>Travelers</label><input id="travelers" type="number" min="1" value="2"></div>
+            <div class="field"><label>Start date</label><input id="startDate" type="date"></div>
+            <div class="field"><label>End date</label><input id="endDate" type="date"></div>
+            <div class="field"><label>Total budget (₹)</label><input id="budget" type="number" min="1000" placeholder="30000"></div>
+        </div>
+
+        <div class="choice-block"><label class="form-label">TRANSPORT</label>
+            <div class="choices" id="transportChoices">
+                <button onclick="selectChoice(this,'transport','Flight')">✈ Flight</button>
+                <button onclick="selectChoice(this,'transport','Train')">🚆 Train</button>
+                <button onclick="selectChoice(this,'transport','Bus')">🚌 Bus</button>
+                <button class="selected" onclick="selectChoice(this,'transport','Any')">Any</button>
+            </div>
+        </div>
+
+        <div class="choice-block"><label class="form-label">STAY</label>
+            <div class="choices" id="hotelChoices">
+                <button onclick="selectChoice(this,'hotel','Budget')">Budget</button>
+                <button class="selected" onclick="selectChoice(this,'hotel','Standard')">Standard</button>
+                <button onclick="selectChoice(this,'hotel','Premium')">Premium</button>
+                <button onclick="selectChoice(this,'hotel','Luxury')">Luxury</button>
+            </div>
+        </div>
+
+        <div class="choice-block"><label class="form-label">FOOD</label>
+            <div class="choices" id="foodChoices">
+                <button class="selected" onclick="selectChoice(this,'food','Vegetarian')">Vegetarian</button>
+                <button onclick="selectChoice(this,'food','Non-Vegetarian')">Non-Vegetarian</button>
+                <button onclick="selectChoice(this,'food','Vegan')">Vegan</button>
+                <button onclick="selectChoice(this,'food','Any')">Any</button>
+            </div>
+        </div>
+
+        
+<div class="field"><label>Interests</label><textarea id="interests" placeholder="Beaches, photography, cafés, trekking..."></textarea></div>
+
+<!-- CUSTOMIZABLE TRAVEL PACE -->
+<div class="choice-block">
+    <label class="form-label">YOUR PREFERRED TRAVEL PACE</label>
+    <div class="choices" id="paceChoices">
+        <button class="selected" onclick="selectChoice(this,'pace','Balanced')">
+            ⚖️ Balanced
+        </button>
+        <button onclick="selectChoice(this,'pace','Relaxed')">
+            🌿 Relaxed
+        </button>
+        <button onclick="selectChoice(this,'pace','Adventure-packed')">
+            🏔️ Adventure-packed
+        </button>
+    </div>
+    <small>Choose how many activities you prefer each day.</small>
+</div>
+
+<button class="wide-btn" onclick="continueToStep3()">Analyze my trip <span>→</span></button>
+
+    </div>
+
+    <div id="step3" class="planner-card hidden">
+        <div class="discovery-loading" id="loadingScreen">
+            <div class="loader-ring"></div>
+            <div class="section-label">TRAVELAI INTELLIGENCE ENGINE</div>
+            <h3>Analyzing destinations across India...</h3>
+            <p>Matching your travel style, budget, interests and trip duration.</p>
+        </div>
+
+        <div id="destinationResults" class="hidden">
+            <div class="results-head">
+                <div><div class="section-label">PERSONALIZED DISCOVERY</div><h3>Destinations matched <span>for you.</span></h3><p id="resultsSubtitle"></p></div>
+            </div>
+            <div id="recommendationGrid" class="recommendation-grid"></div>
+        </div>
+    </div>
+</section>
+
+<section id="transport-search" class="features">
+    <div class="section-label">TRANSPORT PLANNER</div>
+    <h2>Find your <span>next connection.</span></h2>
+    <p>Search transport options for your journey.</p>
+
+    <div class="planner-card">
+        <div class="field">
+            <label for="transportFrom">From</label>
+            <input id="transportFrom" type="text" placeholder="e.g. Hyderabad">
+        </div>
+
+        <div class="field">
+            <label for="transportTo">To</label>
+            <input id="transportTo" type="text" placeholder="e.g. Goa">
+        </div>
+
+        <div class="field">
+            <label for="transportMode">Transport type</label>
+            <select id="transportMode">
+                <option value="Train">🚆 Train</option>
+                <option value="Flight">✈️ Flight</option>
+                <option value="Bus">🚌 Bus</option>
+            </select>
+        </div>
+
+        <button class="wide-btn" onclick="searchTransport()">
+            Search transport →
+        </button>
+
+        <div id="transportResults" aria-live="polite"></div>
+        <div class="train-details-section">
+    <hr style="margin: 25px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.15);">
+
+    <h3>🚆 Live Train Details</h3>
+    <p>Look up train information using its train number.</p>
+
+    <div class="field">
+        <label for="trainNumber">Train Number</label>
+        <input
+            type="text"
+            id="trainNumber"
+            placeholder="e.g. 12727"
+            maxlength="6"
+            inputmode="numeric"
+        >
+    </div>
+
+    <button class="wide-btn" onclick="getTrainDetails()">
+        Get Train Details →
+    </button>
+
+    <div id="trainDetailsResults" aria-live="polite"></div>
+    <div class="railway-quick-links">
+    <h3>🚉 Indian Railway Quick Services</h3>
+    <p>Access useful railway services for your journey.</p>
+
+    <div class="railway-link-grid">
+        <a href="https://www.qrail.in/train/schedule" target="_blank" rel="noopener">
+            🚆 Train Schedule
+            <small>Check train timings and routes</small>
+        </a>
+
+        <a href="https://www.qrail.in/train/running-status" target="_blank" rel="noopener">
+            📍 Live Train Status
+            <small>Check running information</small>
+        </a>
+
+        <a href="https://www.qrail.in/train/pnr-status" target="_blank" rel="noopener">
+            🎫 PNR Status
+            <small>Check ticket confirmation status</small>
+        </a>
+
+        <a href="https://www.qrail.in/train/between" target="_blank" rel="noopener">
+            🛤️ Trains Between Stations
+            <small>Explore trains between two stations</small>
+        </a>
+
+        <a href="https://www.qrail.in/train/seat-availability" target="_blank" rel="noopener">
+            💺 Seat Availability
+            <small>Check available seats</small>
+        </a>
+
+        <a href="https://www.qrail.in/train/atstation" target="_blank" rel="noopener">
+            🚉 Station Arrival / Departure
+            <small>Check station train information</small>
+        </a>
+    </div>
+
+    <p class="railway-note">
+        Railway information is provided through Qrail. Availability and accuracy
+        depend on the external service.
+    </p>
+</div>
+</div>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="section-label">ONE PLATFORM</div>
+    <h2>Everything you need <span>for the journey.</span></h2>
+    <div class="feature-grid">
+        <div class="feature-card"><div>🧠</div><h3>Smart Planning</h3><p>Personalized trips based on your travel style, interests and budget.</p></div>
+        <div class="feature-card"><div>💰</div><h3>Budget Intelligence</h3><p>Allocate transportation, stays, food and activities within your budget.</p></div>
+        <div class="feature-card"><div>🛡️</div><h3>Travel Safety</h3><p>Keep destination-specific emergency information and safety guidance close by.</p></div>
+        <div class="feature-card"><div>💬</div><h3>Ask TravelAI</h3><p>Get contextual help using your selected destination and itinerary.</p></div>
+    </div>
+</section>
+
+<section class="safety">
+    <div class="safety-icon">🛡️</div>
+    <div><div class="section-label">TRAVEL WITH CONFIDENCE</div><h2>Your safety comes <span>with you.</span></h2><p>TravelAI is designed to bring safety guidance, emergency resources and essential travel information into the same workspace.</p></div>
+</section>
+</main>
+
+<div id="dashboard" class="dashboard hidden">
+    <div class="dashboard-top">
+        <div><div class="section-label">TRAVELAI WORKSPACE</div><h2 id="dashTitle">Your trip is ready.</h2><p id="dashSubtitle"></p></div>
+        <div class="dash-actions"><button class="emergency-btn" onclick="openEmergency()">🚨 Emergency</button><button onclick="downloadPDF()">Download Plan</button><button class="outline-btn" onclick="backToPlanner()">Edit Trip</button></div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dash-card destination-hero"><div class="mini-label">DESTINATION</div><h1 id="dashDestination"></h1><p id="dashState"></p><div class="tag-row" id="dashTypes"></div></div>
+        <div class="dash-card metric"><span>TRIP LENGTH</span><strong id="dashDays"></strong><small>days</small></div>
+        <div class="dash-card metric"><span>TRAVELERS</span><strong id="dashTravelers"></strong><small>people</small></div>
+        <div class="dash-card metric"><span>TOTAL BUDGET</span><strong id="dashBudget"></strong><small id="dashPerPerson"></small></div>
+    </div>
+
+    <!-- INTERACTIVE DESTINATION MAP -->
+<div class="dash-card travel-map-card">
+    <div class="card-title">
+        <div>
+            <h3>📍 Explore your destination</h3>
+            <p class="map-subtitle">Your destination on the map</p>
+        </div>
+        <span class="map-live-label">LIVE MAP</span>
+    </div>
+
+    <div id="travelMap"></div>
+
+    <div class="map-footer">
+        <span>🌍 Powered by OpenStreetMap</span>
+        <a id="openMapLink" href="#" target="_blank" rel="noopener">
+            Open directions ↗
+        </a>
+    </div>
+</div>
+
+    <!-- Itinerary and weather side by side -->
+    <div class="workspace-grid">
+        <div class="dash-card">
+            <div class="card-title">
+                <h3>Day-by-day itinerary</h3>
+                <div class="itinerary-time-legend">
+                    <span><i class="legend-dot morning-dot"></i> Morning</span>
+                    <span><i class="legend-dot afternoon-dot"></i> Afternoon</span>
+                    <span><i class="legend-dot evening-dot"></i> Evening</span>
+                </div>
+                <p class="itinerary-time-note">
+                    ⓘ Morning, Afternoon and Evening are suggested time blocks.
+                    Actual activity timings may vary.
+                </p>
+                <span>AI-generated</span>
+            </div>
+            <div id="itinerary" class="itinerary"></div>
+        </div>
+
+        <div class="dash-card weather-card">
+            <div class="card-title">
+                <h3>🌦️ Weather</h3>
+                <span id="weatherDestination">Destination</span>
+            </div>
+
+            <div class="weather-main">
+                <div class="weather-temperature" id="weatherTemperature">—</div>
+                <div>
+                    <strong id="weatherCondition">Loading weather...</strong>
+                    <p id="weatherFeelsLike" class="muted">Feels like —</p>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div>
+                    <span>🌧️ Rain</span>
+                    <b id="weatherRain">—</b>
+                </div>
+                <div>
+                    <span>💧 Humidity</span>
+                    <b id="weatherHumidity">—</b>
+                </div>
+            </div>
+
+            <div id="weatherAlerts" class="weather-alerts" aria-live="polite"></div>
+
+            <div class="forecast-section">
+                <h4>7-Day Forecast</h4>
+                <div id="weatherForecast" class="weather-forecast">
+                    <p class="muted">Forecast will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CROWD DENSITY FORECAST -->
+    <div class="dash-card crowd-forecast-card">
+        <div class="crowd-forecast-heading">
+            <div>
+                <div class="section-label">SMART DESTINATION INTELLIGENCE</div>
+                <h3>👥 Crowd Density Forecast</h3>
+                <p>Discover quieter hours and plan your visits better.</p>
+            </div>
+
+            <div class="crowd-forecast-controls">
+                <input type="date" id="crowdForecastDate">
+                <button type="button" onclick="loadCrowdForecast()">
+                    ↻ Refresh
+                </button>
+            </div>
+        </div>
+
+        <div id="crowdForecastContent">
+            <div class="crowd-loading">Crowd forecast will appear here.</div>
+        </div>
+    </div>
+
+
+    <!-- Budget and stay details -->
+    <div class="workspace-grid">
+        <div class="dash-card">
+            <div class="card-title">
+                <h3>Budget intelligence</h3>
+                <span>Planned</span>
+            </div>
+            <div id="budgetList"></div>
+            <div class="budget-total">
+                <span>Daily target</span>
+                <b id="dailyBudget"></b>
+            </div>
+        
+
+
+        </div>
+
+        <div class="dash-card">
+            <div class="card-title"><h3>Stay & transport</h3></div>
+            <div class="info-list">
+                <div><span>Transport</span><b id="dashTransport"></b></div>
+                <div><span>Stay</span><b id="dashHotel"></b></div>
+                <div><span>Food</span><b id="dashFood"></b></div>
+            </div>
+        </div>
+    </div>
+
+<div class="dash-card expense-analytics-card">
+
+    <!-- ADVANCED EXPENSE ANALYTICS -->
+<div class="expense-analytics">
+    <div class="expense-heading">
+        <h4>📊 Trip Expense Analytics</h4>
+        <span>Actual spending</span>
+    </div>
+
+    <div class="expense-summary-grid">
+        <div class="expense-stat">
+            <span>Total Budget</span>
+            <strong id="expenseTotalBudget">₹0</strong>
+        </div>
+
+        <div class="expense-stat">
+            <span>Amount Spent</span>
+            <strong id="expenseAmountSpent">₹0</strong>
+        </div>
+
+        <div class="expense-stat">
+            <span>Remaining</span>
+            <strong id="expenseRemaining">₹0</strong>
+        </div>
+    </div>
+
+
+    <div class="expense-progress-section">
+        <div>
+            <span>Budget Utilisation</span>
+            <strong id="expenseUtilisation">0%</strong>
+        </div>
+        <div class="expense-progress">
+            <div id="expenseProgressBar"></div>
+        </div>
+        <p id="expenseBudgetMessage">
+            Start recording your trip expenses.
+        </p>
+    </div>
+
+    <div class="expense-entry">
+        <h4>➕ Record an Expense</h4>
+
+        <input
+            type="text"
+            id="expenseName"
+            placeholder="Expense name (e.g. Lunch)"
+        >
+
+        <input
+            type="number"
+            id="expenseAmount"
+            placeholder="Amount in ₹"
+            min="1"
+        >
+
+        <select id="expenseCategory">
+            <option value="Transport">Transport</option>
+            <option value="Stay">Stay</option>
+            <option value="Food">Food</option>
+            <option value="Activities">Activities</option>
+            <option value="Flex / Buffer">Flex / Buffer</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="button" onclick="addTripExpense()">
+            Add Expense
+        </button>
+    </div>
+
+    <div class="expense-breakdown">
+        <h4>Category-wise Spending</h4>
+        <div id="expenseCategoryBreakdown">
+            No expenses recorded yet.
+        </div>
+    </div>
+
+    <div class="expense-history">
+        <h4>Recent Expenses</h4>
+        <div id="expenseHistory">
+            No expenses recorded yet.
+        </div>
+    </div>
+</div>
+</div>
+
+
+    <!-- DESTINATION SAFETY INTELLIGENCE -->
+    <div class="dash-card destination-safety-card">
+        <div class="card-title">
+            <div>
+                <div class="section-label">TRAVEL SAFETY INTELLIGENCE</div>
+                <h3>🛡️ Destination Safety Overview</h3>
+                <p id="safetyDestination">Analyzing destination...</p>
+            </div>
+            <span id="safetyRiskLevel" class="safety-risk-badge">
+                Loading
+            </span>
+        </div>
+
+        <div class="safety-score-section">
+            <div class="safety-score-circle">
+                <strong id="safetyScore">—</strong>
+                <small>/100</small>
+            </div>
+            <div>
+                <h4>Safety Awareness Index</h4>
+                <p>Prototype destination awareness estimate</p>
+            </div>
+        </div>
+
+        <div class="safety-intelligence-grid">
+            <div>
+                <h4>⚠️ Potential Risk Factors</h4>
+                <ul id="safetyRiskFactors" class="check-list">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>✓ Recommended Precautions</h4>
+                <ul id="safetyPrecautions" class="check-list">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="safetyDisclaimer" class="safety-disclaimer">
+            Safety information is being loaded.
+        </div>
+    </div>
+
+    <div class="support-grid">
+
+        <div class="dash-card emergency-card">
+            <div class="card-title">
+                <h3>🚨 Emergency & Safety</h3>
+                <span>India</span>
+            </div>
+            <p class="emergency-note">For an immediate emergency, contact India's unified emergency service.</p>
+            <a class="emergency-call" href="tel:112">
+                <span>112</span>
+                <small>Police • Fire • Medical • Emergency response</small>
+            </a>
+            <a class="tourist-call" href="tel:1363">
+                <span>1363</span>
+                <small>24×7 Tourist Helpline</small>
+            </a>
+            <button class="safety-details-btn" onclick="openEmergency()">View safety contacts →</button>
+        </div>
+
+        <div class="dash-card">
+            <div class="card-title"><h3>Trip personality</h3></div>
+            <div class="tag-row" id="dashExperiences"></div>
+            <p class="muted" id="dashInterests"></p>
+        </div>
+
+        <div class="dash-card">
+            <div class="card-title">
+                <h3>Smart packing</h3>
+                <span>Essentials</span>
+            </div>
+            <ul id="packing" class="check-list"></ul>
+        </div>
+
+        <div class="dash-card">
+            <div class="card-title">
+                <h3>👕 What to wear</h3>
+                <span>Destination guide</span>
+            </div>
+            <ul id="clothing" class="check-list"></ul>
+        </div>
+    </div>
+
+    <div class="dash-card tips-card">
+        <div class="card-title"><h3>Travel intelligence</h3><span>Before you go</span></div>
+        <div id="tips" class="tips-grid"></div>
+    </div>
+
+    <div class="chat-fab" onclick="openChat()">Ask TravelAI <span>✦</span></div>
+</div>
+
+<div id="emergencyModal" class="chat-modal hidden">
+    <div class="chat-box emergency-modal-box">
+        <div class="chat-head">
+            <div><b>🚨 Emergency & Safety</b><small>Official India emergency resources</small></div>
+            <button onclick="closeEmergency()">×</button>
+        </div>
+        <div class="emergency-modal-content">
+            <div class="safety-alert">
+                <strong>Immediate danger?</strong>
+                <p>Call 112 for emergency assistance from police, fire & rescue, health and other emergency services.</p>
+                <a class="emergency-big-call" href="tel:112">📞 Call 112</a>
+            </div>
+            <div class="safety-contact">
+                <div><strong>🌐 Tourist Helpline</strong><span>1363 or 1800-11-1363</span><small>24×7 multilingual support for tourists in India.</small></div>
+                <a href="tel:1363">Call</a>
+            </div>
+            <div class="safety-contact">
+                <div><strong>📱 112 India</strong><span>Emergency Response Support System</span><small>Official government emergency service and SOS support.</small></div>
+                <a href="https://112.gov.in/" target="_blank" rel="noopener">Open</a>
+            </div>
+
+<!-- EMERGENCY SOS LOCATION SHARING -->
+<div class="sos-location-card">
+    <div class="sos-card-heading">
+        <strong>📍 Emergency SOS Location Sharing</strong>
+        <small>Share your current location with trusted contacts.</small>
+    </div>
+
+    <button type="button" class="sos-location-btn"
+            onclick="getEmergencyLocation()">
+        📍 Get My Current Location
+    </button>
+
+    <p id="sosLocationStatus" class="sos-location-status" role="status">
+        Your location has not been retrieved yet.
+    </p>
+
+    <div id="sosLocationDetails" class="sos-location-details hidden">
+        <strong>Location captured successfully</strong>
+        <span id="sosCoordinates"></span>
+        <a id="sosMapLink" href="#" target="_blank" rel="noopener">
+            Open Location in Google Maps ↗
+        </a>
+    </div>
+
+    <div class="sos-action-buttons">
+        <button type="button" onclick="copyEmergencySOS()"
+                id="copySOSButton" disabled>
+            📋 Copy SOS Message
+        </button>
+
+        <button type="button" onclick="shareEmergencySOS()"
+                id="shareSOSButton" disabled>
+            📤 Share SOS
+        </button>
+    </div>
+
+    <small class="sos-disclaimer">
+        Location sharing requires your permission. TravelAI does not
+        automatically contact emergency services or track your location.
+        Call 112 directly if you are in immediate danger.
+    </small>
+</div>
+
+            <p class="safety-source">Use emergency services only for genuine emergencies. Keep your booking details, ID and important contacts accessible offline.</p>
+        </div>
+    </div>
+</div>
+
+<div id="chatModal" class="chat-modal hidden">
+    <div class="chat-box">
+        <div class="chat-head"><div><b>TravelAI</b><small>Context-aware trip assistant</small></div><button onclick="closeChat()">×</button></div>
+        <div id="chatMessages" class="chat-messages"><div class="bot-msg">Hi! I'm your TravelAI assistant. Once your trip is planned, ask me about your itinerary, budget, packing or destination.</div></div>
+        
+<div class="chat-input">
+    <input id="chatInput" placeholder="Ask about your trip..."
+           onkeydown="if(event.key==='Enter')sendChat()">
+
+    <button type="button" id="voiceInputButton"
+            onclick="startVoiceInput()" title="Speak your question">
+        🎤
+    </button>
+
+    <button type="button" id="voiceOutputButton"
+            onclick="toggleVoiceOutput()" title="Toggle voice responses">
+        🔊 Voice Off
+    </button>
+
+    <button type="button" onclick="sendChat()">→</button>
+</div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="brand">✈ TravelAI</div>
+    <p>Intelligent travel planning, built for modern explorers.</p>
+    <small>© 2026 TravelAI</small>
+</footer>
+
+<script>
+let selectedCompanion = "";
+let selectedPersonalities = [];
+let destinationMode = "";
+let selectedTransport = "Any";
+let selectedHotel = "Standard";
+let selectedFood = "Vegetarian";
+let selectedPace = "Balanced";
+let currentPlan = null;
+
+const personalityMap = {
+    Solo: ["Adventure","Peaceful","Nature","Photography","Spiritual","Workation","Self-discovery"],
+    Friends: ["Adventure","Beaches","Nightlife","Road Trip","Trekking","Budget","Photography"],
+    Family: ["Family Time","Nature","Spiritual","Culture","Kids Friendly","Relaxation"],
+    Partner: ["Romantic","Beaches","Sunset","Gardens","Cafés","Luxury","Peaceful","Photography"],
+    Business: ["Business","Workation","Food","City Exploration","Networking","Relaxation"]
+};
+
+function selectCompanion(btn, companion) {
+    document.querySelectorAll(".companion").forEach(x => x.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedCompanion = companion;
+    selectedPersonalities = [];
+    document.getElementById("experienceSection").classList.remove("hidden");
+    document.getElementById("experienceGrid").innerHTML = personalityMap[companion].map(x =>
+        `<button onclick="toggleExperience(this,'${x}')">${x}</button>`).join("");
+}
+
+function toggleExperience(btn, value) {
+    btn.classList.toggle("selected");
+    if (selectedPersonalities.includes(value)) selectedPersonalities = selectedPersonalities.filter(x => x !== value);
+    else selectedPersonalities.push(value);
+}
+
+function chooseDestinationMode(mode) {
+    destinationMode = mode;
+    document.getElementById("knownMode").classList.toggle("selected", mode === "known");
+    document.getElementById("decideMode").classList.toggle("selected", mode === "decide");
+    document.getElementById("knownDestinationBox").classList.toggle("hidden", mode !== "known");
+}
+
+function selectChoice(btn, type, value) {
+    const groups = {
+        transport: "transportChoices",
+        hotel: "hotelChoices",
+        food: "foodChoices",
+        pace: "paceChoices"
+    };
+
+    const group = groups[type];
+
+    if (!group) return;
+
+    document.querySelectorAll(`#${group} button`).forEach(x => {
+        x.classList.remove("selected");
+    });
+
+    btn.classList.add("selected");
+
+    if (type === "transport") selectedTransport = value;
+    if (type === "hotel") selectedHotel = value;
+    if (type === "food") selectedFood = value;
+    if (type === "pace") selectedPace = value;
+}
+
+function continueToStep2() {
+    if (!selectedCompanion) return alert("Please select who you are travelling with.");
+    if (!selectedPersonalities.length) return alert("Please select at least one travel experience.");
+    if (!destinationMode) return alert("Please choose a destination option.");
+    if (destinationMode === "known" && !document.getElementById("destinationInput").value.trim()) return alert("Please enter your destination.");
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    setStep(2);
+}
+
+function continueToStep3() {
+    const origin = document.getElementById("origin").value.trim();
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+    const travelers = Number(document.getElementById("travelers").value);
+    const budget = Number(document.getElementById("budget").value);
+    const interests = document.getElementById("interests").value.trim();
+
+    if (!origin || !startDate || !endDate || !travelers || !budget) return alert("Please complete your trip details.");
+    if (endDate < startDate) return alert("End date cannot be before start date.");
+
+    const profile = {
+        origin, start_date: startDate, end_date: endDate, travelers, budget, interests,
+        companion: selectedCompanion,
+        experiences: selectedPersonalities,
+        destinationMode,
+        destination: destinationMode === "known" ? document.getElementById("destinationInput").value.trim() : "",
+        transport: selectedTransport, hotel: selectedHotel, food: selectedFood,
+        pace: selectedPace
+    };
+
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+    document.getElementById("loadingScreen").classList.remove("hidden");
+    document.getElementById("destinationResults").classList.add("hidden");
+    setStep(3);
+
+    fetch("/api/recommend-destinations", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(profile)
+    })
+    .then(r => r.json())
+    .then(result => {
+        if (!result.success) throw new Error(result.error || "Discovery failed");
+        if (profile.destinationMode === "known") {
+            const exact = result.recommendations.find(x => x.name.toLowerCase() === profile.destination.toLowerCase());
+            if (exact) {
+                selectRecommendedDestination(exact.name);
+                return;
+            }
+        }
+        showDestinationResults(result.recommendations, result.days, profile);
+    })
+    .catch(err => {
+        document.getElementById("loadingScreen").classList.add("hidden");
+        alert("TravelAI could not complete discovery: " + err.message);
+    });
+}
+
+function showDestinationResults(recommendations, days, profile) {
+    document.getElementById("loadingScreen").classList.add("hidden");
+    document.getElementById("destinationResults").classList.remove("hidden");
+    document.getElementById("resultsSubtitle").textContent = `Matched to your ${profile.companion.toLowerCase()} travel style, budget and ${days}-day trip.`;
+    const grid = document.getElementById("recommendationGrid");
+    grid.innerHTML = recommendations.map((d, i) => `
+        <div class="recommendation-card">
+            <div class="rec-top"><span class="rank">${i+1}</span><b>${d.score}% match</b></div>
+            <small>${d.state}</small><h3>${d.name}</h3>
+            <p>${d.type.slice(0,3).join(" • ")}</p>
+            <div class="rec-highlights"><b>Highlights</b><span>${d.highlights.slice(0,3).join(" • ")}</span></div>
+            <ul>${d.reasons.slice(0,3).map(r => `<li>✓ ${r}</li>`).join("")}</ul>
+            <button onclick="selectRecommendedDestination('${d.name.replace(/'/g,"\\'")}')">Choose ${d.name} <span>→</span></button>
+        </div>`).join("");
+}
+
+function selectRecommendedDestination(destination) {
+    const profile = {
+        origin: document.getElementById("origin").value.trim(),
+        start_date: document.getElementById("startDate").value,
+        end_date: document.getElementById("endDate").value,
+        travelers: Number(document.getElementById("travelers").value),
+        budget: Number(document.getElementById("budget").value),
+        interests: document.getElementById("interests").value.trim(),
+        companion: selectedCompanion,
+        experiences: selectedPersonalities,
+        destinationMode: destinationMode,
+        destination: destination,
+        transport: selectedTransport,
+        hotel: selectedHotel,
+        food: selectedFood,
+        pace: selectedPace
+    };
+
+    localStorage.setItem(
+        "travelAIProfile",
+        JSON.stringify(profile)
+    );
+
+    buildDashboard(profile);
+}
+
+function buildDashboard(profile) {
+    document.getElementById("planner").classList.add("hidden");
+    document.querySelector(".hero").classList.add("hidden");
+    document.getElementById("features").classList.add("hidden");
+    document.querySelector(".safety").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"smooth"});
+
+    fetch("/api/generate-plan", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(profile)
+    })
+    .then(r => r.json())
+    .then(result => {
+        if (!result.success) throw new Error(result.error || "Plan generation failed");
+        currentPlan = result.plan;
+        renderDashboard(currentPlan);
+    })
+    .catch(err => {
+        alert("Could not build the trip dashboard: " + err.message);
+        backToPlanner();
+    });
+}
+
+
+// ==========================================
+// ADVANCED TRIP EXPENSE ANALYTICS
+// ==========================================
+
+let tripExpenseBudget = 0;
+let tripExpenseKey = "";
+let tripExpenses = [];
+
+function escapeExpenseHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function formatExpenseCurrency(amount) {
+    return "₹" + Number(amount).toLocaleString("en-IN");
+}
+
+function loadTripExpenses(destination, budget) {
+    tripExpenseBudget = Number(budget) || 0;
+    tripExpenseKey = "travelAI_expenses_" + String(destination).toLowerCase().trim();
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(tripExpenseKey) || "[]");
+        tripExpenses = Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        tripExpenses = [];
+    }
+
+    renderTripExpenses();
+}
+
+function saveTripExpenses() {
+    localStorage.setItem(tripExpenseKey, JSON.stringify(tripExpenses));
+}
+
+function addTripExpense() {
+    const nameInput = document.getElementById("expenseName");
+    const amountInput = document.getElementById("expenseAmount");
+    const categoryInput = document.getElementById("expenseCategory");
+
+    const name = nameInput.value.trim();
+    const amount = Number(amountInput.value);
+    const category = categoryInput.value;
+
+    if (!name || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid expense name and amount.");
+        return;
+    }
+
+    tripExpenses.push({
+        name: name,
+        amount: amount,
+        category: category,
+        date: new Date().toISOString()
+    });
+
+    saveTripExpenses();
+
+    nameInput.value = "";
+    amountInput.value = "";
+
+    renderTripExpenses();
+}
+
+function renderTripExpenses() {
+    const totalSpent = tripExpenses.reduce(
+        (sum, expense) => sum + Number(expense.amount || 0), 0
+    );
+
+    const remaining = tripExpenseBudget - totalSpent;
+    const utilisation = tripExpenseBudget > 0
+        ? (totalSpent / tripExpenseBudget) * 100
+        : 0;
+
+    document.getElementById("expenseTotalBudget").textContent =
+        formatExpenseCurrency(tripExpenseBudget);
+
+    document.getElementById("expenseAmountSpent").textContent =
+        formatExpenseCurrency(totalSpent);
+
+    document.getElementById("expenseRemaining").textContent =
+        formatExpenseCurrency(remaining);
+
+    document.getElementById("expenseUtilisation").textContent =
+        utilisation.toFixed(1) + "%";
+
+    const progress = document.getElementById("expenseProgressBar");
+    progress.style.width = Math.min(utilisation, 100) + "%";
+    progress.style.background =
+        utilisation >= 100 ? "#dc2626" :
+        utilisation >= 80 ? "#f59e0b" : "#16a34a";
+
+    const message = document.getElementById("expenseBudgetMessage");
+
+    if (remaining < 0) {
+        message.textContent =
+            "⚠️ You have exceeded your trip budget by " +
+            formatExpenseCurrency(Math.abs(remaining)) + ".";
+    } else if (utilisation >= 80) {
+        message.textContent =
+            "⚠️ You have used most of your trip budget. Spend carefully.";
+    } else {
+        message.textContent =
+            "✓ You have " + formatExpenseCurrency(remaining) +
+            " remaining in your trip budget.";
+    }
+
+    // Category-wise spending
+    const categoryTotals = {};
+
+    tripExpenses.forEach(expense => {
+        categoryTotals[expense.category] =
+            (categoryTotals[expense.category] || 0) +
+            Number(expense.amount || 0);
+    });
+
+    const breakdown = document.getElementById("expenseCategoryBreakdown");
+
+    if (Object.keys(categoryTotals).length === 0) {
+        breakdown.textContent = "No expenses recorded yet.";
+    } else {
+        breakdown.innerHTML = Object.entries(categoryTotals).map(([category, amount]) => {
+            const percentage = totalSpent > 0
+                ? (amount / totalSpent) * 100
+                : 0;
+
+            return `
+                <div class="expense-category-row">
+                    <div>
+                        <span>${escapeExpenseHTML(category)}</span>
+                        <strong>${formatExpenseCurrency(amount)}</strong>
+                    </div>
+                    <div class="expense-category-bar">
+                        <i style="width:${percentage}%"></i>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // Recent expense history
+    const history = document.getElementById("expenseHistory");
+
+    if (tripExpenses.length === 0) {
+        history.textContent = "No expenses recorded yet.";
+    } else {
+        history.innerHTML = [...tripExpenses].reverse().map(expense => `
+            <div class="expense-history-row">
+                <div>
+                    <strong>${escapeExpenseHTML(expense.name)}</strong>
+                    <small>${escapeExpenseHTML(expense.category)} ·
+                    ${new Date(expense.date).toLocaleDateString("en-IN")}</small>
+                </div>
+                <b>${formatExpenseCurrency(expense.amount)}</b>
+            </div>
+        `).join("");
+    }
+}
+
+
+function renderDashboard(p) {
+    document.getElementById("dashTitle").textContent = `${p.destination} is ready to explore.`;
+    document.getElementById("dashSubtitle").textContent =
+    `${p.origin} → ${p.destination} • ${p.companion} trip • ${p.days} days • ${p.pace || "Balanced"} pace`;
+    document.getElementById("dashDestination").textContent = p.destination;
+    document.getElementById("dashState").textContent = p.state;
+    document.getElementById("dashDays").textContent = p.days;
+    document.getElementById("dashTravelers").textContent = p.travelers;
+    document.getElementById("dashBudget").textContent = "₹" + p.budget.toLocaleString("en-IN");
+    document.getElementById("dashPerPerson").textContent = "₹" + p.per_person.toLocaleString("en-IN") + " / person";
+    document.getElementById("dailyBudget").textContent = "₹" + p.daily_budget.toLocaleString("en-IN");
+    document.getElementById("dashTransport").textContent = p.transport;
+    document.getElementById("dashHotel").textContent = p.hotel;
+    document.getElementById("dashFood").textContent = p.food || "Any";
+
+    // Trip personality
+    document.getElementById("dashExperiences").innerHTML =
+        Array.isArray(p.experiences) && p.experiences.length
+            ? p.experiences.map(x => `<span>${x}</span>`).join("")
+            : `<span>${p.companion || "Personalized"} trip</span>`;
+
+    document.getElementById("dashInterests").textContent =
+        p.interests
+            ? "Interests: " + p.interests
+            : "Personalized for your travel style.";
+
+    document.getElementById("dashTypes").innerHTML =
+        Array.isArray(p.types)
+            ? p.types.map(x => `<span>${x}</span>`).join("")
+            : "";
+
+    document.getElementById("packing").innerHTML =
+        Array.isArray(p.packing) && p.packing.length
+            ? p.packing.map(x => `<li>✓ ${x}</li>`).join("")
+            : "<li>Packing checklist unavailable.</li>";
+
+    document.getElementById("clothing").innerHTML =
+        Array.isArray(p.clothing) && p.clothing.length
+            ? p.clothing.map(x => `<li>• ${x}</li>`).join("")
+            : "<li>Clothing guide unavailable.</li>";
+
+    loadWeather(p.destination);
+    loadTravelMap(p.destination, p.itinerary);
+    loadCrowdForecast(p.destination);
+    loadDestinationSafety(p.destination);
+
+    document.getElementById("itinerary").innerHTML = (Array.isArray(p.itinerary) ? p.itinerary : []).map(day => `
+    <div class="day-row">
+        <div class="day-number">D${day.day}</div>
+        <div>
+            <h4>${day.title}</h4>
+            ${day.items.map((activity, index) => {
+                const timeLabels = ["Morning", "Afternoon", "Evening"];
+                const timeLabel = timeLabels[index] || "Flexible";
+
+                const text = activity.toLowerCase();
+
+                let activityIcon = "📍";
+
+                if (text.includes("temple")) {
+                    activityIcon = "🛕";
+                } else if (text.includes("waterfall")) {
+                    activityIcon = "🌊";
+                } else if (text.includes("valley") || text.includes("mountain") || text.includes("pass")) {
+                    activityIcon = "🏔️";
+                } else if (text.includes("travel") || text.includes("journey")) {
+                    activityIcon = "🚗";
+                } else if (text.includes("check in") || text.includes("hotel")) {
+                    activityIcon = "🏨";
+                } else if (text.includes("cafe") || text.includes("food")) {
+                    activityIcon = "☕";
+                } else if (text.includes("explore") || text.includes("sightseeing")) {
+                    activityIcon = "✨";
+                }
+
+                return `
+                    <p class="itinerary-activity">
+                        <span class="activity-time time-${timeLabel.toLowerCase()}">${timeLabel}</span>
+                        <span>${activityIcon} ${activity}</span>
+                    </p>
+                `;
+            }).join("")}
+        </div>
+    </div>
+`).join("");
+
+    document.getElementById("budgetList").innerHTML = (Array.isArray(p.budget_breakdown) ? p.budget_breakdown : []).map(x => `
+        <div class="budget-row"><div><span>${x.label}</span><b>₹${x.value.toLocaleString("en-IN")}</b></div><div class="bar"><i style="width:${x.percent}%"></i></div></div>`).join("");
+        loadTripExpenses(p.destination, p.budget);
+
+    document.getElementById("tips").innerHTML = (Array.isArray(p.tips) ? p.tips : [])
+        .map(x => `<div><span>✦</span><p>${x}</p></div>`).join("");
+}
+
+async function loadWeather(destination) {
+    try {
+        document.getElementById("weatherDestination").textContent = destination;
+        document.getElementById("weatherCondition").textContent = "Loading weather...";
+
+        const response = await fetch(
+            "/api/weather?destination=" + encodeURIComponent(destination)
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.error || "Weather unavailable");
+        }
+
+        const weather = data.weather;
+
+        document.getElementById("weatherTemperature").textContent =
+            weather.temperature;
+
+        document.getElementById("weatherCondition").textContent =
+            weather.condition;
+
+        document.getElementById("weatherFeelsLike").textContent =
+            "Feels like " + weather.feels_like;
+
+        document.getElementById("weatherRain").textContent =
+            weather.rain;
+
+        document.getElementById("weatherHumidity").textContent =
+            weather.humidity;
+
+        const alertsElement = document.getElementById("weatherAlerts");
+
+        if (alertsElement) {
+            alertsElement.innerHTML = "";
+
+            (weather.alerts || []).forEach(alert => {
+                const alertItem = document.createElement("p");
+                alertItem.textContent = "⚠️ " + alert;
+                alertsElement.appendChild(alertItem);
+            });
+        }
+
+        // Display the 7-day weather forecast
+        const forecastElement = document.getElementById("weatherForecast");
+
+        if (forecastElement) {
+            forecastElement.innerHTML = "";
+
+            (data.forecast || []).forEach(day => {
+                const dayCard = document.createElement("div");
+                dayCard.className = "forecast-day";
+
+                const date = new Date(day.date + "T12:00:00");
+                const dateLabel = date.toLocaleDateString("en-IN", {
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short"
+                });
+
+                dayCard.innerHTML = `
+                    <strong>${dateLabel}</strong>
+                    <span>${day.condition}</span>
+                    <b>${day.max_temp}° / ${day.min_temp}°C</b>
+                    <small>🌧️ Rain chance: ${day.rain_chance ?? "—"}%</small>
+                `;
+
+                forecastElement.appendChild(dayCard);
+            });
+
+            if (!data.forecast || data.forecast.length === 0) {
+                forecastElement.textContent = "7-day forecast unavailable.";
+            }
+        }
+
+    } catch (error) {
+        console.error("Weather error:", error);
+
+        document.getElementById("weatherCondition").textContent =
+            "Weather unavailable";
+
+        document.getElementById("weatherFeelsLike").textContent =
+            "Please try again later";
+        document.getElementById("weatherRain").textContent = "—";
+        document.getElementById("weatherHumidity").textContent = "—";
+    }
+}
+
+
+let crowdForecastDestination = "";
+
+function setCrowdForecastDate() {
+    const dateInput = document.getElementById("crowdForecastDate");
+
+    if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 10);
+
+        dateInput.value = localDate;
+        dateInput.min = localDate;
+    }
+}
+
+async function loadCrowdForecast(destination = crowdForecastDestination) {
+    const content = document.getElementById("crowdForecastContent");
+    const dateInput = document.getElementById("crowdForecastDate");
+
+    if (!content || !destination) return;
+
+    crowdForecastDestination = destination;
+    setCrowdForecastDate();
+
+    const selectedDate = dateInput.value;
+
+    content.innerHTML =
+        '<div class="crowd-loading">⏳ Analyzing estimated crowd levels...</div>';
+
+    try {
+        const response = await fetch(
+            `/api/crowd-forecast?destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(selectedDate)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Crowd forecast unavailable.");
+        }
+
+        const best = data.best_visiting_time;
+        const forecast = data.forecast || [];
+
+        if (!forecast.length) {
+            throw new Error("No forecast data available.");
+        }
+
+        const crowdColors = {
+            "Quiet": "#16a36a",
+            "Moderate": "#e5a323",
+            "Busy": "#f07835",
+            "Very Busy": "#e34b62"
+        };
+
+        const average = Math.round(
+            forecast.reduce((sum, item) => sum + item.crowd_index, 0) /
+            forecast.length
+        );
+
+        const chart = forecast.map(item => {
+            const color = crowdColors[item.level] || "#6558e8";
+
+            return `
+                <div class="crowd-chart-column">
+                    <span class="crowd-chart-value">${item.crowd_index}</span>
+                    <div class="crowd-chart-bar"
+                         title="${item.time}: ${item.level} (${item.crowd_index}%)"
+                         style="height:${item.crowd_index}%;background:${color}">
+                    </div>
+                    <span class="crowd-chart-time">${item.time}</span>
+                </div>
+            `;
+        }).join("");
+
+        content.innerHTML = `
+            <div class="crowd-best-time">
+                <div>
+                    <small>⭐ Recommended visiting window</small>
+                    <strong>${best.from} – ${best.to}</strong>
+                </div>
+                <div class="crowd-average">
+                    Average crowd index: ${average}/100
+                </div>
+            </div>
+
+            <div>
+                <h4 style="color:#172554;margin-bottom:5px">
+                    Hourly crowd intensity
+                </h4>
+                <p style="font-size:12px;color:#64748b">
+                    ${destination} · ${data.date}
+                </p>
+            </div>
+
+            <div class="crowd-chart">
+                ${chart}
+            </div>
+
+            <div class="crowd-legend">
+                <span><i style="background:#16a36a"></i>Quiet</span>
+                <span><i style="background:#e5a323"></i>Moderate</span>
+                <span><i style="background:#f07835"></i>Busy</span>
+                <span><i style="background:#e34b62"></i>Very Busy</span>
+            </div>
+
+            <div class="crowd-disclaimer">
+                ℹ️ ${data.disclaimer}
+            </div>
+        `;
+
+    } catch (error) {
+        console.error("Crowd forecast error:", error);
+
+        content.innerHTML = `
+            <div class="crowd-error">
+                ⚠️ ${error.message}
+                <p>Please try refreshing the forecast.</p>
+            </div>
+        `;
+    }
+}
+
+
+async function loadDestinationSafety(destination) {
+    const destinationElement = document.getElementById("safetyDestination");
+    const riskLevelElement = document.getElementById("safetyRiskLevel");
+    const scoreElement = document.getElementById("safetyScore");
+    const riskFactorsElement = document.getElementById("safetyRiskFactors");
+    const precautionsElement = document.getElementById("safetyPrecautions");
+    const disclaimerElement = document.getElementById("safetyDisclaimer");
+
+    if (!destinationElement) return;
+
+    destinationElement.textContent = destination;
+    riskLevelElement.textContent = "Loading...";
+    scoreElement.textContent = "—";
+
+    try {
+        const response = await fetch(
+            "/api/destination-safety?destination=" + encodeURIComponent(destination)
+        );
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Safety information unavailable.");
+        }
+
+        destinationElement.textContent = `${data.destination}, ${data.state}`;
+        riskLevelElement.textContent = data.risk_level;
+
+        riskLevelElement.className = "safety-risk-badge";
+        const risk = data.risk_level.toLowerCase();
+
+        if (risk === "low") {
+            riskLevelElement.classList.add("risk-low");
+        } else if (risk === "moderate") {
+            riskLevelElement.classList.add("risk-moderate");
+        } else {
+            riskLevelElement.classList.add("risk-high");
+        }
+
+        scoreElement.textContent = data.safety_score;
+
+        riskFactorsElement.innerHTML = "";
+        (data.risk_factors || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            riskFactorsElement.appendChild(li);
+        });
+
+        precautionsElement.innerHTML = "";
+        (data.precautions || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            precautionsElement.appendChild(li);
+        });
+
+        disclaimerElement.textContent = "ℹ️ " + data.disclaimer;
+
+    } catch (error) {
+        console.error("Destination safety error:", error);
+        riskLevelElement.textContent = "Unavailable";
+        destinationElement.textContent = destination;
+        scoreElement.textContent = "—";
+        riskFactorsElement.innerHTML = "<li>Safety information could not be loaded.</li>";
+        precautionsElement.innerHTML = "<li>Please check official local travel advisories.</li>";
+        disclaimerElement.textContent = error.message;
+    }
+}
+
+
+let travelMapInstance = null;
+let travelMapMarker = null;
+let itineraryMarkerLayer = null;
+let itineraryRouteLine = null;
+
+
+function getItineraryMapStops(itinerary, destination) {
+    const stops = [];
+
+    (itinerary || []).forEach((day, index) => {
+        const dayLabel = day.day ? `Day ${day.day}` : `Day ${index + 1}`;
+
+        (Array.isArray(day.items) ? day.items : []).forEach(item => {
+            let name = typeof item === "string"
+                ? item
+                : (item?.title || item?.name || item?.activity || "");
+
+            name = String(name)
+                .replace(/^[•\-\s]+/, "")
+                .replace(/^(visit|explore|discover|head to|go to|stop at)\s+/i, "")
+                .trim();
+
+            if (!name) return;
+
+            if (/^(enjoy|travel|check in|check out|free time|local food|relax|arrival|departure)/i.test(name)) {
+                return;
+            }
+
+            if (name.toLowerCase() === String(destination).toLowerCase()) {
+                return;
+            }
+
+            if (!stops.some(stop => stop.name.toLowerCase() === name.toLowerCase())) {
+                stops.push({ name, dayLabel });
+            }
+        });
+    });
+
+    return stops.slice(0, 10);
+}
+
+function mapDistance(a, b, latitude, longitude) {
+    return Math.hypot(
+        a.latitude - latitude,
+        a.longitude - longitude
+    );
+}
+
+
+async function loadTravelMap(destination, itinerary = []) {
+    const mapElement = document.getElementById("travelMap");
+
+    if (!mapElement || typeof L === "undefined") {
+        console.error("Map element or Leaflet library is unavailable.");
+        return;
+    }
+
+    mapElement.innerHTML = "";
+
+    try {
+        const response = await fetch(
+            "/api/weather?destination=" + encodeURIComponent(destination)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.location) {
+            throw new Error(data.error || "Location unavailable");
+        }
+
+        const latitude = Number(data.location.latitude);
+        const longitude = Number(data.location.longitude);
+
+        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+            throw new Error("Invalid destination coordinates");
+        }
+
+        if (!travelMapInstance) {
+            travelMapInstance = L.map("travelMap");
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors'
+                }
+            ).addTo(travelMapInstance);
+        }
+
+        travelMapInstance.setView([latitude, longitude], 12);
+
+        if (travelMapMarker) {
+            travelMapInstance.removeLayer(travelMapMarker);
+        }
+
+        travelMapMarker = L.marker([latitude, longitude])
+            .addTo(travelMapInstance)
+            .bindPopup(
+                `<strong>${data.location.name || destination}</strong><br>Your trip destination`
+            )
+            .openPopup();
+
+        
+        // Add individual itinerary locations
+        if (itineraryMarkerLayer) {
+            itineraryMarkerLayer.clearLayers();
+        } else {
+            itineraryMarkerLayer = L.layerGroup().addTo(travelMapInstance);
+        }
+
+        const stops = getItineraryMapStops(itinerary, destination);
+
+        const markerOrder = [
+            "Baga Beach",
+            "Calangute Beach",
+            "Fort Aguada"
+        ];
+
+        stops.sort((a, b) => {
+            const indexA = markerOrder.indexOf(a.name);
+            const indexB = markerOrder.indexOf(b.name);
+
+            return (indexA === -1 ? 999 : indexA) -
+                (indexB === -1 ? 999 : indexB);
+        });
+        console.log("TravelAI itinerary map stops:", stops);
+
+        const mapBounds = L.latLngBounds([[latitude, longitude]]);
+        const routeCoordinates = [];
+
+        if (itineraryRouteLine) {
+            travelMapInstance.removeLayer(itineraryRouteLine);
+            itineraryRouteLine = null;
+        }
+
+        for (const [index, stop] of stops.entries()) {
+            try {
+                
+                const searchQuery = `${stop.name}, ${destination}, India`;
+
+                const geoResponse = await fetch(
+                    `https://photon.komoot.io/api/?q=${encodeURIComponent(searchQuery)}&limit=8`
+                );
+
+                const geoData = await geoResponse.json();
+                console.log("Geocoding result for", stop.name, geoData);
+
+                let candidates = (geoData.features || [])
+                    .filter(feature =>
+                        feature.geometry &&
+                        feature.geometry.coordinates &&
+                        feature.properties
+                    )
+                    .map(feature => ({
+                        latitude: Number(feature.geometry.coordinates[1]),
+                        longitude: Number(feature.geometry.coordinates[0]),
+                        name: feature.properties.name || stop.name,
+                        country: feature.properties.country || ""
+                    }))
+                    .filter(place =>
+                        Number.isFinite(place.latitude) &&
+                        Number.isFinite(place.longitude)
+                    );
+
+                if (!candidates.length) {
+                    console.warn("No map location found for:", stop.name);
+                    continue;
+                }
+
+                // Prefer locations in India
+                candidates.sort((a, b) => {
+                    const aCountry = a.country.toLowerCase() === "india" ? 0 : 1;
+                    const bCountry = b.country.toLowerCase() === "india" ? 0 : 1;
+
+                    if (aCountry !== bCountry) return aCountry - bCountry;
+
+                    return mapDistance(a, b, latitude, longitude);
+                });
+
+                const place = candidates[0];
+                routeCoordinates.push([
+                    place.latitude,
+                    place.longitude
+            ]);
+                console.log("Selected map location:", stop.name, place);
+
+                const marker = L.marker(
+                    [place.latitude, place.longitude],
+                    {
+                        icon: L.divIcon({
+                            className: "travelai-map-number",
+                            html: `<span>${index + 1}</span>`,
+                            iconSize: [36, 36],
+                            iconAnchor: [18, 18],
+                            popupAnchor: [0, -18]
+                        })
+                    }
+                ).addTo(itineraryMarkerLayer);
+
+                const popup = document.createElement("div");
+                const heading = document.createElement("strong");
+                heading.textContent = stop.name;
+
+                const dayInfo = document.createElement("div");
+                dayInfo.textContent = stop.dayLabel;
+
+                popup.appendChild(heading);
+                popup.appendChild(dayInfo);
+
+                marker.bindPopup(popup);
+
+                mapBounds.extend([
+                    place.latitude,
+                    place.longitude
+                ]);
+
+                // Avoid sending geocoding requests too quickly
+                await new Promise(resolve => setTimeout(resolve, 300));
+
+            } catch (error) {
+                console.warn("Could not locate:", stop.name, error);
+            }
+        }
+
+        // Draw a dotted route connecting itinerary attractions
+        if (routeCoordinates.length >= 2) {
+            itineraryRouteLine = L.polyline(routeCoordinates, {
+                color: "#6955dc",
+                weight: 4,
+                opacity: 0.9,
+                dashArray: "8 8",
+                lineCap: "round"
+            }).addTo(travelMapInstance);
+
+            // Keep attraction markers visible above the route
+            itineraryRouteLine.bringToBack();
+        }
+
+        if (stops.length > 0) {
+            travelMapInstance.fitBounds(mapBounds.pad(0.15), {
+                maxZoom: 12
+            });
+        }
+
+
+        document.getElementById("openMapLink").href =
+            `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+
+        setTimeout(() => {
+            travelMapInstance.invalidateSize();
+        }, 300);
+
+    } catch (error) {
+        console.error("Travel map error:", error);
+
+        mapElement.innerHTML =
+            "<p style='padding:20px;color:#64748b'>Unable to load destination map. Please try again.</p>";
+    }
+}
+
+function setStep(n) {
+    [1,2,3].forEach(i => {
+        document.getElementById("stepIndicator"+i).classList.toggle("active", i <= n);
+    });
+}
+
+function backToStep1() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step1").classList.remove("hidden");
+    setStep(1);
+}
+
+function backToPlanner() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.querySelector(".hero").classList.remove("hidden");
+    document.querySelector(".features").classList.remove("hidden");
+    document.querySelector(".safety").classList.remove("hidden");
+    document.getElementById("planner").classList.remove("hidden");
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("step1").classList.remove("hidden");
+    setStep(1);
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function scrollToPlanner() {
+    document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+}
+
+function downloadPDF() {
+    if (!currentPlan) return;
+    fetch("/download-plan", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(currentPlan)
+    }).then(r => r.blob()).then(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `TravelAI_${currentPlan.destination}_Plan.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+}
+
+function openEmergency() {
+    document.getElementById("emergencyModal").classList.remove("hidden");
+}
+
+function closeEmergency() {
+    document.getElementById("emergencyModal").classList.add("hidden");
+}
+
+function openChat() {
+    document.getElementById("chatModal").classList.remove("hidden");
+}
+
+function closeChat() {
+    document.getElementById("chatModal").classList.add("hidden");
+}
+
+function sendChat() {
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const box = document.getElementById("chatMessages");
+    box.innerHTML += `<div class="user-msg">${text}</div>`;
+    input.value = "";
+    let answer = "I can help you review your trip plan, budget, itinerary and packing checklist.";
+    if (currentPlan) {
+        const q = text.toLowerCase();
+        if (q.includes("budget") || q.includes("cost")) answer = `Your planned budget is ₹${currentPlan.budget.toLocaleString("en-IN")}, around ₹${currentPlan.per_person.toLocaleString("en-IN")} per person.`;
+        else if (q.includes("pack")) answer = "Your packing checklist includes ID copies, weather-appropriate clothing, walking shoes, a charger/power bank, medicines and a reusable bottle.";
+        else if (q.includes("day")) answer = `Your itinerary covers ${currentPlan.days} days in ${currentPlan.destination}.`;
+        else answer = `Your trip is a ${currentPlan.companion.toLowerCase()} trip to ${currentPlan.destination}. I can explain any part of the generated plan.`;
+    }
+    
+    setTimeout(() => {
+        box.innerHTML += `<div class="bot-msg">${answer}</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        if (voiceOutputEnabled) {
+            speakTravelAI(answer);
+        }
+    }, 250);
+}
+
+// =====================================
+// TRAVELAI VOICE ASSISTANT
+// =====================================
+
+let voiceOutputEnabled = false;
+let travelAIRecognition = null;
+
+function toggleVoiceOutput() {
+    voiceOutputEnabled = !voiceOutputEnabled;
+
+    const button = document.getElementById("voiceOutputButton");
+
+    button.textContent = voiceOutputEnabled
+        ? "🔊 Voice On"
+        : "🔊 Voice Off";
+
+    if (!voiceOutputEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+function speakTravelAI(message) {
+    if (!("speechSynthesis" in window)) {
+        alert("Voice responses are not supported by this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = "en-IN";
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function startVoiceInput() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice input is not supported by this browser. Please try a supported browser.");
+        return;
+    }
+
+    if (travelAIRecognition) {
+        travelAIRecognition.stop();
+    }
+
+    travelAIRecognition = new SpeechRecognition();
+    travelAIRecognition.lang = "en-IN";
+    travelAIRecognition.continuous = false;
+    travelAIRecognition.interimResults = false;
+
+    const button = document.getElementById("voiceInputButton");
+    const input = document.getElementById("chatInput");
+
+    travelAIRecognition.onstart = function() {
+        button.textContent = "🔴 Listening...";
+    };
+
+    travelAIRecognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+
+        input.value = transcript;
+        sendChat();
+    };
+
+    travelAIRecognition.onerror = function(event) {
+        console.error("Voice recognition error:", event.error);
+        alert("Could not recognize your voice. Please try again.");
+    };
+
+    travelAIRecognition.onend = function() {
+        button.textContent = "🎤";
+    };
+
+    travelAIRecognition.start();
+}
+
+
+// =====================================
+// EMERGENCY SOS LOCATION SHARING
+// =====================================
+
+let emergencySOSLocation = null;
+
+function getEmergencyLocation() {
+    const status = document.getElementById("sosLocationStatus");
+    const details = document.getElementById("sosLocationDetails");
+
+    if (!navigator.geolocation) {
+        status.textContent = "Your browser does not support location access.";
+        return;
+    }
+
+    status.textContent = "📍 Getting your current location...";
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            emergencySOSLocation = {
+                latitude: latitude,
+                longitude: longitude,
+                mapsLink: `https://www.google.com/maps?q=${latitude},${longitude}`
+            };
+
+            document.getElementById("sosCoordinates").textContent =
+                `Latitude: ${latitude.toFixed(6)}, Longitude: ${longitude.toFixed(6)}`;
+
+            document.getElementById("sosMapLink").href =
+                emergencySOSLocation.mapsLink;
+
+            details.classList.remove("hidden");
+
+            document.getElementById("copySOSButton").disabled = false;
+            document.getElementById("shareSOSButton").disabled = false;
+
+            status.textContent = "✓ Your location has been captured.";
+        },
+        function(error) {
+            let message = "Unable to retrieve your location.";
+
+            if (error.code === 1) {
+                message = "Location permission was denied. Please allow location access in your browser.";
+            } else if (error.code === 2) {
+                message = "Your current location is unavailable. Please try again.";
+            } else if (error.code === 3) {
+                message = "Location request timed out. Please try again.";
+            }
+
+            status.textContent = "⚠️ " + message;
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+function createEmergencySOSMessage() {
+    if (!emergencySOSLocation) return "";
+
+    return `🚨 EMERGENCY SOS
+
+I may need assistance. Please check my current location.
+
+📍 My Location:
+${emergencySOSLocation.mapsLink}
+
+Coordinates:
+Latitude: ${emergencySOSLocation.latitude}
+Longitude: ${emergencySOSLocation.longitude}
+
+Please contact me as soon as possible.`;
+}
+
+async function copyEmergencySOS() {
+    const message = createEmergencySOSMessage();
+
+    if (!message) return;
+
+    try {
+        await navigator.clipboard.writeText(message);
+        alert("SOS message copied successfully. You can share it with your trusted contacts.");
+    } catch (error) {
+        alert("Unable to copy automatically. Please open the location link and share it manually.");
+    }
+}
+
+async function shareEmergencySOS() {
+    const message = createEmergencySOSMessage();
+
+    if (!message) return;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Emergency SOS - TravelAI",
+                text: message
+            });
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                alert("Sharing was unsuccessful. Please use Copy SOS Message instead.");
+            }
+        }
+    } else {
+        await copyEmergencySOS();
+    }
+}
+
+</script>
+
+<script>
+function searchTransport() {
+    const from = document.getElementById("transportFrom").value.trim();
+    const to = document.getElementById("transportTo").value.trim();
+    const mode = document.getElementById("transportMode").value;
+    const results = document.getElementById("transportResults");
+
+    if (!from || !to) {
+        results.innerHTML = "<p>Please enter both From and To locations.</p>";
+        return;
+    }
+
+    let links = [];
+
+    if (mode === "Train") {
+        links = [
+            {
+                name: "Search train schedules",
+                url: `https://www.google.com/search?q=${encodeURIComponent("train schedule from " + from + " to " + to)}`
+            },
+            {
+                name: "Book train tickets on IRCTC",
+                url: "https://www.irctc.co.in/"
+            }
+        ];
+    } else if (mode === "Flight") {
+        links = [
+            {
+                name: "Search flights",
+                url: `https://www.google.com/search?q=${encodeURIComponent("flights from " + from + " to " + to)}`
+            },
+            {
+                name: "Visit MakeMyTrip",
+                url: "https://www.makemytrip.com/"
+            }
+        ];
+    } else {
+        links = [
+            {
+                name: "Search bus schedules and tickets",
+                url: `https://www.google.com/search?q=${encodeURIComponent("bus tickets from " + from + " to " + to)}`
+            },
+            {
+                name: "Visit redBus",
+                url: "https://www.redbus.in/"
+            }
+        ];
+    }
+
+    results.innerHTML = `
+        <h3>Transport options: ${from.replace(/</g, "&lt;").replace(/>/g, "&gt;")} to ${to.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h3>
+        <p>Selected transport: ${mode}</p>
+        <div class="transport-links">
+            ${links.map(link => `
+                <p>
+                    <a href="${link.url}" target="_blank" rel="noopener noreferrer">
+                        ${link.name} →
+                    </a>
+                </p>
+            `).join("")}
+        </div>
+        <p class="transport-note">
+            Schedules, fares and availability must be confirmed on the booking website.
+        </p>
+    `;
+}
+
+document.getElementById("transportMode").addEventListener("change", function () {
+    document.getElementById("transportResults").innerHTML = "";
+});
+async function getTrainDetails() {
+    const trainNumber = document.getElementById("trainNumber").value.trim();
+    const results = document.getElementById("trainDetailsResults");
+
+    if (!/^\d{1,6}$/.test(trainNumber)) {
+        results.innerHTML = "<p>Please enter a valid train number.</p>";
+        return;
+    }
+
+    results.innerHTML = "<p>Fetching train details... Please wait.</p>";
+
+        // SAMPLE TRAIN SCHEDULE: GODAVARI EXPRESS
+    if (trainNumber === "12727") {
+        const stations = [
+            ["Visakhapatnam", "—", "05:20 PM", "0 km"],
+            ["Duvvada", "05:45 PM", "05:47 PM", "18 km"],
+            ["Anakapalle", "06:03 PM", "06:05 PM", "34 km"],
+            ["Ellamanchili", "06:18 PM", "06:20 PM", "57 km"],
+            ["Narsipatnam Road", "06:33 PM", "06:35 PM", "75 km"],
+            ["Tuni", "06:48 PM", "06:50 PM", "97 km"],
+            ["Annavaram", "07:03 PM", "07:05 PM", "114 km"],
+            ["Pithapuram", "07:23 PM", "07:25 PM", "139 km"],
+            ["Samalkot Junction", "07:48 PM", "07:50 PM", "151 km"],
+            ["Anaparti", "08:08 PM", "08:10 PM", "177 km"],
+            ["Rajahmundry", "08:33 PM", "08:35 PM", "201 km"],
+            ["Nidadavolu Junction", "09:08 PM", "09:10 PM", "223 km"],
+            ["Tadepalligudem", "09:23 PM", "09:25 PM", "243 km"],
+            ["Eluru", "09:58 PM", "10:00 PM", "291 km"],
+            ["Vijayawada Junction", "11:15 PM", "11:30 PM", "350 km"],
+            ["Khammam", "01:11 AM", "01:12 AM", "450 km"],
+            ["Mahbubabad", "01:49 AM", "01:50 AM", "497 km"],
+            ["Warangal", "02:38 AM", "02:40 AM", "557 km"],
+            ["Kazipet Junction", "03:03 AM", "03:05 AM", "568 km"],
+            ["Secunderabad Junction", "05:15 AM", "05:20 AM", "699 km"],
+            ["Hyderabad Deccan", "06:15 AM", "—", "709 km"]
+        ];
+
+        window.godavariStations = stations;
+
+        const importantStations = [
+    "Visakhapatnam",
+    "Vijayawada Junction",
+    "Secunderabad Junction",
+    "Hyderabad Deccan"
+];
+
+const rows = stations.map((station, index) => {
+    const isImportant = importantStations.includes(station[0]);
+
+    return `
+        <tr class="${isImportant ? "godavari-key-station" : ""}">
+            <td>${index + 1}</td>
+            <td>
+                ${station[0]}
+                ${isImportant ? '<span class="station-highlight">★</span>' : ''}
+            </td>
+            <td>${station[1]}</td>
+            <td>${station[2]}</td>
+            <td>${station[3]}</td>
+        </tr>
+    `;
+}).join("");
+
+        results.innerHTML = `
+            <div class="godavari-schedule">
+                <div class="godavari-header">
+                    <span class="godavari-tag">SAMPLE TIMETABLE</span>
+                    <h3>🚆 Godavari Express</h3>
+                    <p>Train Number: <strong>12727</strong></p>
+                </div>
+
+                <div class="godavari-route">
+                    <div>
+                        <strong>Visakhapatnam</strong>
+                        <small>Origin</small>
+                    </div>
+                    <span>➜</span>
+                    <div>
+                        <strong>Hyderabad Deccan</strong>
+                        <small>Destination</small>
+                    </div>
+                </div>
+
+                <div class="godavari-stats">
+                <div>
+                    <strong>709 km</strong>
+                    <small>Total distance</small>
+                </div>
+                <div>
+                    <strong>21</strong>
+                    <small>Stations listed</small>
+                </div>
+                <div>
+                    <strong>12h 55m</strong>
+                    <small>Approx. journey duration</small>
+                </div>
+            </div>
+
+            <div class="godavari-overnight">
+                🌙 <strong>Overnight Journey</strong>
+                <span>Departs in the evening and arrives the following morning.</span>
+            </div>
+
+                <h4>📍 Complete Station Schedule</h4>
+
+                <div class="godavari-table-wrap">
+                    <table class="godavari-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Station</th>
+                                <th>Arrival</th>
+                                <th>Departure</th>
+                                <th>Distance</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+
+                <div class="godavari-legend">
+                    <span class="legend-star">★</span>
+                    <strong>Important stations</strong>
+                    <span class="legend-description">Highlighted stations are key stops along this route.</span>
+                </div>
+
+                <p class="godavari-disclaimer">
+                    This is a sample timetable based on the Qrail public schedule,
+                    not live running information. Timings should be verified before travel.
+                </p>
+
+                <button class="godavari-download-btn" onclick="downloadGodavariSchedule()">
+                    <span>⬇️</span> Download Timetable (CSV)
+                </button>
+
+                <a class="godavari-qrail-link"
+                   href="https://www.qrail.in/train/schedule/12727/godavari-expres-train-schedule"
+                   target="_blank"
+                   rel="noopener">
+                    View Original Schedule on Qrail →
+                </a>
+            </div>
+        `;
+
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/train-details", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                train: trainNumber
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            results.innerHTML = `
+                <div class="railway-note">
+                    <h3>Train lookup temporarily unavailable</h3>
+                    <p>Our external railway API is currently unavailable.</p>
+                    <a href="https://www.qrail.in/train/schedule"
+                       target="_blank"
+                       rel="noopener">
+                        Open Train Schedule on Qrail →
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        const trainInfo = JSON.stringify(data.train, null, 2);
+
+        results.innerHTML = `
+            <div style="margin-top:18px; padding:18px; border-radius:12px; background:rgba(15,139,141,0.10);">
+                <h3>Train Information</h3>
+                <p>Train Number: <strong>${trainNumber}</strong></p>
+                <p>Source: ${data.source || "Train Information Service"}</p>
+                <pre style="white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px;">${trainInfo.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+            </div>
+        `;
+
+    } catch (error) {
+        results.innerHTML = "<p>Unable to connect to the train information service. Please try again.</p>";
+    }
+}
+function downloadGodavariSchedule() {
+    const stations = window.godavariStations;
+
+    if (!stations || stations.length === 0) {
+        alert("Please load the Godavari Express timetable first.");
+        return;
+    }
+
+    const csvRows = [
+        ["Train Number", "12727"],
+        ["Train Name", "Godavari Express"],
+        [],
+        ["S.No", "Station", "Arrival", "Departure", "Distance"],
+        ...stations.map((station, index) => [
+            index + 1,
+            station[0],
+            station[1],
+            station[2],
+            station[3]
+        ])
+    ];
+
+    const csvContent = csvRows
+        .map(row => row.map(value => {
+            const safeValue = String(value ?? "").replace(/"/g, '""');
+            return `"${safeValue}"`;
+        }).join(","))
+        .join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Godavari_Express_12727_Timetable.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>
+

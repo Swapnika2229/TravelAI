@@ -1,0 +1,745 @@
+[
+  {
+    "name": "Goa",
+    "state": "Goa",
+    "best_for": [
+      "friends",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Adventure",
+      "Beaches",
+      "Nightlife",
+      "Photography",
+      "Relaxation"
+    ],
+    "budget": "medium",
+    "ideal_days": "3-7",
+    
+    "highlights": [
+      "Baga Beach",
+      "Calangute Beach",
+      "Fort Aguada",
+      "Basilica of Bom Jesus",
+      "Se Cathedral",
+      "Anjuna Beach",
+      "Chapora Fort",
+      "Miramar Beach"
+    ],
+
+    "foods": [
+      "Goan cuisine",
+      "Seafood",
+      "Bebinca"
+    ],
+    "type": [
+      "Beach",
+      "Adventure",
+      "Nightlife"
+    ]
+  },
+  {
+    "name": "Manali",
+    "state": "Himachal Pradesh",
+    "best_for": [
+      "friends",
+      "solo",
+      "partner",
+      "family"
+    ],
+    "styles": [
+      "Adventure",
+      "Nature",
+      "Photography",
+      "Peaceful",
+      "Romantic"
+    ],
+    "budget": "medium",
+    "ideal_days": "3-6",  
+    "highlights": [
+      "Hadimba Devi Temple",
+      "Solang Valley",
+      "Rohtang Pass",
+      "Old Manali",
+      "Vashisht Temple",
+      "Jogini Waterfall",
+      "Manu Temple",
+      "Atal Tunnel"
+    ],
+
+    "foods": [
+      "Siddu",
+      "Thukpa",
+      "Momos"
+    ],
+    "type": [
+      "Mountains",
+      "Adventure",
+      "Nature"
+    ]
+  },
+  {
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "best_for": [
+      "family",
+      "friends",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Culture",
+      "Photography",
+      "History",
+      "Food",
+      "Romantic"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Amber Fort",
+      "Hawa Mahal",
+      "City Palace"
+    ],
+    "foods": [
+      "Dal Baati Churma",
+      "Pyaaz Kachori",
+      "Ghewar"
+    ],
+    "type": [
+      "Culture",
+      "History",
+      "Photography"
+    ]
+  },
+  {
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "best_for": [
+      "friends",
+      "solo",
+      "partner"
+    ],
+    "styles": [
+      "Adventure",
+      "Nature",
+      "Spiritual",
+      "Photography",
+      "Peaceful"
+    ],
+    "budget": "low",
+    "ideal_days": "2-5",
+    "highlights": [
+      "River Rafting",
+      "Laxman Jhula",
+      "Ganga Aarti"
+    ],
+    "foods": [
+      "North Indian cuisine",
+      "Momos",
+      "Aloo Puri"
+    ],
+    "type": [
+      "Adventure",
+      "Spiritual",
+      "Nature"
+    ]
+  },
+  {
+    "name": "Munnar",
+    "state": "Kerala",
+    "best_for": [
+      "family",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Peaceful",
+      "Photography",
+      "Romantic",
+      "Relaxation"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-5",
+    "highlights": [
+      "Tea Gardens",
+      "Eravikulam National Park",
+      "Mattupetty Dam"
+    ],
+    "foods": [
+      "Kerala cuisine",
+      "Appam",
+      "Puttu"
+    ],
+    "type": [
+      "Nature",
+      "Hills",
+      "Photography"
+    ]
+  },
+  {
+    "name": "Udaipur",
+    "state": "Rajasthan",
+    "best_for": [
+      "partner",
+      "family",
+      "friends"
+    ],
+    "styles": [
+      "Romantic",
+      "Photography",
+      "Culture",
+      "Relaxation",
+      "Luxury"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Lake Pichola",
+      "City Palace",
+      "Sajjangarh Palace"
+    ],
+    "foods": [
+      "Dal Baati Churma",
+      "Laal Maas",
+      "Rajasthani Thali"
+    ],
+    "type": [
+      "Romantic",
+      "Culture",
+      "Lakes"
+    ]
+  },
+  {
+    "name": "Kerala",
+    "state": "Kerala",
+    "best_for": [
+      "family",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Relaxation",
+      "Romantic",
+      "Photography",
+      "Peaceful"
+    ],
+    "budget": "medium",
+    "ideal_days": "4-8",
+    "highlights": [
+      "Alleppey Backwaters",
+      "Munnar",
+      "Varkala Beach"
+    ],
+    "foods": [
+      "Appam",
+      "Puttu",
+      "Kerala Sadya"
+    ],
+    "type": [
+      "Nature",
+      "Beach",
+      "Backwaters"
+    ]
+  },
+  {
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "best_for": [
+      "friends",
+      "solo",
+      "business"
+    ],
+    "styles": [
+      "Nightlife",
+      "Food",
+      "Photography",
+      "Culture",
+      "Business"
+    ],
+    "budget": "high",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Gateway of India",
+      "Marine Drive",
+      "Colaba"
+    ],
+    "foods": [
+      "Vada Pav",
+      "Pav Bhaji",
+      "Misal Pav"
+    ],
+    "type": [
+      "City",
+      "Food",
+      "Nightlife"
+    ]
+  },
+  {
+    "name": "Delhi",
+    "state": "Delhi",
+    "best_for": [
+      "family",
+      "friends",
+      "solo",
+      "business"
+    ],
+    "styles": [
+      "History",
+      "Culture",
+      "Food",
+      "Photography",
+      "Business"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-4",
+    "highlights": [
+      "India Gate",
+      "Red Fort",
+      "Qutub Minar"
+    ],
+    "foods": [
+      "Chole Bhature",
+      "Paratha",
+      "Chaat"
+    ],
+    "type": [
+      "History",
+      "Culture",
+      "Food"
+    ]
+  },
+  {
+    "name": "Agra",
+    "state": "Uttar Pradesh",
+    "best_for": [
+      "family",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "History",
+      "Romantic",
+      "Photography",
+      "Culture"
+    ],
+    "budget": "low",
+    "ideal_days": "1-3",
+    "highlights": [
+      "Taj Mahal",
+      "Agra Fort",
+      "Mehtab Bagh"
+    ],
+    "foods": [
+      "Petha",
+      "Mughlai cuisine",
+      "Bedai"
+    ],
+    "type": [
+      "History",
+      "Culture",
+      "Photography"
+    ]
+  },
+  {
+    "name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "best_for": [
+      "family",
+      "solo",
+      "partner"
+    ],
+    "styles": [
+      "Spiritual",
+      "Culture",
+      "Photography",
+      "History",
+      "Peaceful"
+    ],
+    "budget": "low",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Ganga Ghats",
+      "Ganga Aarti",
+      "Kashi Vishwanath Temple"
+    ],
+    "foods": [
+      "Kachori Sabzi",
+      "Banarasi Chaat",
+      "Lassi"
+    ],
+    "type": [
+      "Spiritual",
+      "Culture",
+      "History"
+    ]
+  },
+  {
+    "name": "Darjeeling",
+    "state": "West Bengal",
+    "best_for": [
+      "family",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Photography",
+      "Peaceful",
+      "Romantic"
+    ],
+    "budget": "medium",
+    "ideal_days": "3-5",
+    "highlights": [
+      "Tiger Hill",
+      "Darjeeling Himalayan Railway",
+      "Tea Gardens"
+    ],
+    "foods": [
+      "Momos",
+      "Thukpa",
+      "Darjeeling Tea"
+    ],
+    "type": [
+      "Mountains",
+      "Nature",
+      "Photography"
+    ]
+  },
+  {
+    "name": "Ooty",
+    "state": "Tamil Nadu",
+    "best_for": [
+      "family",
+      "partner",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Peaceful",
+      "Photography",
+      "Romantic",
+      "Relaxation"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-5",
+    "highlights": [
+      "Ooty Lake",
+      "Botanical Garden",
+      "Nilgiri Mountain Railway"
+    ],
+    "foods": [
+      "South Indian cuisine",
+      "Varkey",
+      "Chocolate"
+    ],
+    "type": [
+      "Hills",
+      "Nature",
+      "Relaxation"
+    ]
+  },
+  {
+    "name": "Coorg",
+    "state": "Karnataka",
+    "best_for": [
+      "friends",
+      "partner",
+      "family",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Adventure",
+      "Photography",
+      "Peaceful",
+      "Romantic"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-5",
+    "highlights": [
+      "Abbey Falls",
+      "Raja's Seat",
+      "Coffee Plantations"
+    ],
+    "foods": [
+      "Coorgi cuisine",
+      "Pandi Curry",
+      "Kadambuttu"
+    ],
+    "type": [
+      "Nature",
+      "Adventure",
+      "Hills"
+    ]
+  },
+  {
+    "name": "Pondicherry",
+    "state": "Puducherry",
+    "best_for": [
+      "partner",
+      "friends",
+      "solo"
+    ],
+    "styles": [
+      "Beaches",
+      "Romantic",
+      "Photography",
+      "Relaxation",
+      "Food"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Promenade Beach",
+      "White Town",
+      "Auroville"
+    ],
+    "foods": [
+      "French cuisine",
+      "South Indian cuisine",
+      "Crepes"
+    ],
+    "type": [
+      "Beach",
+      "Culture",
+      "Relaxation"
+    ]
+  },
+  {
+    "name": "Andaman",
+    "state": "Andaman and Nicobar Islands",
+    "best_for": [
+      "partner",
+      "friends",
+      "family",
+      "solo"
+    ],
+    "styles": [
+      "Beaches",
+      "Adventure",
+      "Romantic",
+      "Photography",
+      "Relaxation"
+    ],
+    "budget": "high",
+    "ideal_days": "4-8",
+    "highlights": [
+      "Radhanagar Beach",
+      "Cellular Jail",
+      "Scuba Diving"
+    ],
+    "foods": [
+      "Seafood",
+      "Indian cuisine",
+      "Coconut-based dishes"
+    ],
+    "type": [
+      "Beach",
+      "Adventure",
+      "Island"
+    ]
+  },
+  {
+    "name": "Ladakh",
+    "state": "Ladakh",
+    "best_for": [
+      "friends",
+      "solo",
+      "partner"
+    ],
+    "styles": [
+      "Adventure",
+      "Photography",
+      "Nature",
+      "Peaceful",
+      "Road Trip"
+    ],
+    "budget": "high",
+    "ideal_days": "5-10",
+    "highlights": [
+      "Pangong Lake",
+      "Nubra Valley",
+      "Leh Palace"
+    ],
+    "foods": [
+      "Thukpa",
+      "Momos",
+      "Tingmo"
+    ],
+    "type": [
+      "Mountains",
+      "Adventure",
+      "Road Trip"
+    ]
+  },
+  {
+    "name": "Shimla",
+    "state": "Himachal Pradesh",
+    "best_for": [
+      "family",
+      "partner",
+      "friends",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Photography",
+      "Romantic",
+      "Peaceful",
+      "Relaxation"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-5",
+    "highlights": [
+      "Mall Road",
+      "Kufri",
+      "Jakhoo Temple"
+    ],
+    "foods": [
+      "Himachali cuisine",
+      "Siddu",
+      "Momos"
+    ],
+    "type": [
+      "Hills",
+      "Nature",
+      "Romantic"
+    ]
+  },
+  {
+    "name": "Amritsar",
+    "state": "Punjab",
+    "best_for": [
+      "family",
+      "friends",
+      "solo"
+    ],
+    "styles": [
+      "Culture",
+      "Spiritual",
+      "Food",
+      "History",
+      "Photography"
+    ],
+    "budget": "low",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Golden Temple",
+      "Wagah Border",
+      "Jallianwala Bagh"
+    ],
+    "foods": [
+      "Amritsari Kulcha",
+      "Chole",
+      "Lassi"
+    ],
+    "type": [
+      "Culture",
+      "Spiritual",
+      "Food"
+    ]
+  },
+  {
+    "name": "Kashmir",
+    "state": "Jammu and Kashmir",
+    "best_for": [
+      "partner",
+      "family",
+      "friends",
+      "solo"
+    ],
+    "styles": [
+      "Nature",
+      "Photography",
+      "Romantic",
+      "Adventure",
+      "Peaceful"
+    ],
+    "budget": "high",
+    "ideal_days": "4-8",
+    "highlights": [
+      "Dal Lake",
+      "Gulmarg",
+      "Pahalgam"
+    ],
+    "foods": [
+      "Rogan Josh",
+      "Kahwa",
+      "Yakhni"
+    ],
+    "type": [
+      "Mountains",
+      "Nature",
+      "Romantic"
+    ]
+  },
+  {
+    "name": "Ranthambore",
+    "state": "Rajasthan",
+    "best_for": [
+      "family",
+      "friends",
+      "solo"
+    ],
+    "styles": [
+      "Adventure",
+      "Nature",
+      "Photography",
+      "Wildlife"
+    ],
+    "budget": "medium",
+    "ideal_days": "2-4",
+    "highlights": [
+      "Ranthambore National Park",
+      "Tiger Safari",
+      "Ranthambore Fort"
+    ],
+    "foods": [
+      "Rajasthani cuisine",
+      "Dal Baati",
+      "Kachori"
+    ],
+    "type": [
+      "Wildlife",
+      "Adventure",
+      "Nature"
+    ]
+  },
+  {
+    "name": "Meghalaya",
+    "state": "Meghalaya",
+    "best_for": [
+      "friends",
+      "solo",
+      "partner"
+    ],
+    "styles": [
+      "Adventure",
+      "Nature",
+      "Photography",
+      "Peaceful",
+      "Road Trip"
+    ],
+    "budget": "medium",
+    "ideal_days": "4-7",
+    "highlights": [
+      "Shillong",
+      "Cherrapunji",
+      "Living Root Bridges"
+    ],
+    "foods": [
+      "Jadoh",
+      "Dohneiihong",
+      "Momos"
+    ],
+    "type": [
+      "Nature",
+      "Adventure",
+      "Road Trip"
+    ]
+  }
+]

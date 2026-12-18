@@ -1,0 +1,6032 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+/* =========================
+   TravelAI — Base
+   ========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #111827;
+    --muted: #64748b;
+    --line: #e5e7eb;
+    --soft: #f8fafc;
+    --brand: #5b5ce2;
+    --brand2: #7c3aed;
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    min-width: 320px;
+
+    font-family: "DM Sans", sans-serif;
+
+    color: var(--ink);
+
+    background: #fff;
+
+    overflow-x: hidden;
+
+}
+
+
+
+button,
+
+input,
+
+textarea {
+
+    font: inherit;
+
+}
+
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+
+/* =========================
+
+   Navbar
+
+   ========================= */
+
+.navbar {
+
+    width: 100%;
+
+    height: 72px;
+
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    position: sticky;
+
+    top: 0;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(16px);
+
+    z-index: 20;
+
+}
+
+
+
+.brand {
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: var(--ink);
+
+    text-decoration: none;
+
+}
+
+
+
+.brand span:last-child span {
+
+    color: var(--brand);
+
+}
+
+
+
+.brand-icon {
+
+    margin-right: 8px;
+
+}
+
+
+
+.ask-btn {
+
+    border: 1px solid var(--line);
+
+    background: #fff;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+}
+
+
+
+.ask-btn span {
+
+    margin-left: 5px;
+
+}
+
+
+
+/* =========================
+
+   Hero
+
+   ========================= */
+
+
+
+.hero {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 105px 8% 90px;
+
+}
+
+
+
+.eyebrow,
+
+.section-label,
+
+.mini-label,
+
+.form-label {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+
+    color: var(--brand);
+
+}
+
+
+
+.hero h1 {
+
+    font: 800 clamp(50px, 7vw, 84px) / 1.02 "Plus Jakarta Sans", sans-serif;
+
+    letter-spacing: -4px;
+
+    margin: 17px 0;
+
+}
+
+.hero h1 span,
+
+h2 span,
+
+h3 span {
+
+    color: var(--brand);
+
+}
+
+
+
+.hero > p {
+
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+}
+
+
+
+.primary-btn,
+
+.wide-btn {
+
+    border: 0;
+
+    background: #111827;
+
+    color: #fff;
+
+    padding: 15px 20px;
+
+    border-radius: 11px;
+
+    font-weight: 800;
+
+    margin-top: 28px;
+
+}
+
+
+
+.primary-btn span,
+
+.wide-btn span {
+
+    margin-left: 10px;
+
+}
+
+.primary-btn span,
+
+.wide-btn span {
+
+    margin-left: 10px;
+
+}
+
+
+
+.hero-stats {
+
+    display: flex;
+
+    gap: 45px;
+
+    margin-top: 65px;
+
+}
+
+
+
+.hero-stats div {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+
+.hero-stats strong {
+
+    font: 800 22px "Plus Jakarta Sans", sans-serif;
+
+}
+
+
+
+.hero-stats small {
+
+    color: var(--muted);
+
+    margin-top: 4px;
+
+}
+
+
+
+/* =========================
+
+   Planner
+
+   ========================= */
+
+
+
+.planner-shell {
+
+    width: 100%;
+
+    background: var(--soft);
+
+    padding: 90px 6%;
+
+    min-height: 650px;
+
+}
+
+
+
+.planner-shell > h2,
+
+.features > h2 {
+
+    font: 800 42px "Plus Jakarta Sans", sans-serif;
+
+    letter-spacing: -1.5px;
+
+    margin: 9px 0;
+
+}
+
+
+
+.section-subtitle {
+
+    color: var(--muted);
+
+    margin-bottom: 35px;
+
+}
+
+
+
+.steps {
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+
+
+.step {
+
+    flex: 1;
+
+    background: #fff;
+
+    border: 1px solid var(--line);
+
+    padding: 13px 16px;
+
+    border-radius: 11px;
+
+    color: #94a3b8;
+
+    display: flex;
+
+    gap: 9px;
+
+    align-items: center;
+
+}
+
+
+
+.step.active {
+
+    border-color: #c7d2fe;
+
+    color: var(--brand);
+
+}
+
+
+
+.step b {
+
+    font-size: 11px;
+
+}
+
+
+
+.planner-card {
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin: auto;
+
+    background: #fff;
+
+    border: 1px solid var(--line);
+
+    border-radius: 22px;
+
+    padding: 34px;
+
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+.companion-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 10px;
+
+    margin: 14px 0 30px;
+
+}
+
+
+
+.companion {
+
+    background: #fff;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    padding: 18px 10px;
+
+    text-align: left;
+
+}
+
+
+
+.companion span {
+
+    display: block;
+
+    font-size: 25px;
+
+    margin-bottom: 13px;
+
+}
+
+
+
+.companion b,
+
+.companion small {
+
+    display: block;
+
+}
+
+
+
+.companion small {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 4px;
+
+}
+
+
+
+.companion.selected,
+
+.mode-card.selected,
+
+.choices button.selected,
+
+.experience-grid button.selected {
+
+    border-color: #818cf8;
+
+    background: #eef2ff;
+
+}
+
+
+
+.experience-grid {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 13px 0 28px;
+
+}
+
+
+
+.experience-grid button,
+
+.choices button {
+
+    border: 1px solid var(--line);
+
+    background: #fff;
+
+    border-radius: 9px;
+
+    padding: 10px 13px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+
+.destination-mode {
+
+    margin-top: 8px;
+
+}
+
+
+
+.mode-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 13px;
+
+}
+
+
+
+.mode-card {
+
+    text-align: left;
+
+    background: #fff;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    padding: 17px;
+
+}
+
+
+
+.mode-card b,
+
+.mode-card small {
+
+    display: block;
+
+}
+
+
+
+.mode-card small {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 5px;
+
+}
+
+
+
+.known-destination {
+
+    margin-top: 18px;
+
+}
+
+input,
+
+textarea {
+
+    width: 100%;
+
+    border: 1px solid #dbe1ea;
+
+    border-radius: 10px;
+
+    padding: 13px 14px;
+
+    outline: none;
+
+    background: #fff;
+
+}
+
+
+
+input:focus,
+
+textarea:focus {
+
+    border-color: #818cf8;
+
+    box-shadow: 0 0 0 3px #eef2ff;
+
+}
+
+
+
+textarea {
+
+    min-height: 90px;
+
+    resize: vertical;
+
+}
+
+
+
+.form-label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin: 18px 0;
+
+}
+
+
+
+.field label {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    margin-bottom: 7px;
+
+}
+
+.choice-block {
+
+    margin: 22px 0;
+
+}
+
+
+
+.choices {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+}
+
+
+
+.card-heading,
+
+.results-head,
+
+.card-title,
+
+.dashboard-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+.card-heading h3,
+
+.results-head h3 {
+
+    font: 800 28px "Plus Jakarta Sans", sans-serif;
+
+    margin-top: 5px;
+
+}
+
+
+
+.back-btn {
+
+    border: 1px solid var(--line);
+
+    background: #fff;
+
+    border-radius: 9px;
+
+    padding: 9px 12px;
+
+}
+
+
+
+/* =========================
+
+   Discovery
+
+   ========================= */
+
+
+
+.discovery-loading {
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+}
+
+
+
+.loader-ring {
+
+    width: 46px;
+
+    height: 46px;
+
+    border: 4px solid #e5e7eb;
+
+    border-top-color: var(--brand);
+
+    border-radius: 50%;
+
+    margin: 0 auto 25px;
+
+    animation: spin 1s linear infinite;
+
+}
+
+
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.discovery-loading h3 {
+
+    font: 800 28px "Plus Jakarta Sans", sans-serif;
+
+    margin: 8px;
+
+}
+
+
+
+.discovery-loading p {
+
+    color: var(--muted);
+
+}
+
+
+
+.recommendation-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+}
+
+
+
+.recommendation-card {
+
+    border: 1px solid var(--line);
+
+    border-radius: 17px;
+
+    padding: 21px;
+
+    background: #fff;
+
+}
+
+.rec-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+
+.rec-top b {
+
+    font-size: 11px;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+    padding: 7px 9px;
+
+    border-radius: 8px;
+
+}
+
+
+
+.rank {
+
+    width: 28px;
+
+    height: 28px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #eef2ff;
+
+    color: var(--brand);
+
+    border-radius: 8px;
+
+    font-weight: 800;
+
+    font-size: 11px;
+
+}
+
+.recommendation-card > small {
+
+    display: block;
+
+    color: var(--brand);
+
+    font-weight: 800;
+
+    font-size: 9px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-top: 18px;
+
+}
+
+
+
+.recommendation-card h3 {
+
+    font: 800 24px "Plus Jakarta Sans", sans-serif;
+
+    margin: 4px 0;
+
+}
+
+
+
+.recommendation-card > p {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+
+
+.rec-highlights {
+
+    border-top: 1px solid var(--line);
+
+    margin-top: 16px;
+
+    padding-top: 13px;
+
+}
+
+
+
+.rec-highlights b {
+
+    font-size: 10px;
+
+}
+
+.rec-highlights span {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    margin-top: 5px;
+
+}
+
+
+
+.recommendation-card ul {
+
+    list-style: none;
+
+    margin: 13px 0;
+
+}
+
+
+
+.recommendation-card li {
+
+    font-size: 11px;
+
+    color: #475569;
+
+    margin: 6px 0;
+
+}
+
+.recommendation-card > button {
+
+    width: 100%;
+
+    border: 0;
+
+    background: #111827;
+
+    color: #fff;
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    font-weight: 800;
+
+    font-size: 11px;
+
+}
+
+
+
+.recommendation-card > button span {
+
+    float: right;
+
+}
+
+
+
+/* =========================
+
+   Feature / Safety sections
+
+   ========================= */
+
+
+
+.features {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    padding: 95px 8%;
+
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+}
+
+
+
+.feature-card {
+
+    border: 1px solid var(--line);
+
+    border-radius: 17px;
+
+    padding: 25px;
+
+}
+
+
+
+.feature-card > div {
+
+    font-size: 26px;
+
+}
+
+
+
+.feature-card h3 {
+
+    margin: 17px 0 8px;
+
+}
+
+
+
+.feature-card p {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+
+}
+
+
+
+.safety {
+
+    width: calc(100% - 40px);
+
+    max-width: 1050px;
+
+    margin: 20px auto 100px;
+
+    background: #111827;
+
+    color: #fff;
+
+    border-radius: 22px;
+
+    padding: 40px;
+
+    display: flex;
+
+    gap: 25px;
+
+    align-items: flex-start;
+
+}
+
+
+
+.safety .section-label {
+
+    color: #a5b4fc;
+
+}
+
+.safety h2 {
+
+    font: 800 34px "Plus Jakarta Sans", sans-serif;
+
+    margin: 7px 0;
+
+}
+
+
+
+.safety p {
+
+    color: #cbd5e1;
+
+    line-height: 1.6;
+
+    max-width: 650px;
+
+}
+
+
+
+.safety-icon {
+
+    font-size: 30px;
+
+}
+
+
+
+/* =========================
+
+   Dashboard — centered
+
+   ========================= */
+
+
+
+.dashboard {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    background: #f8fafc;
+
+    padding: 45px 24px 100px;
+
+}
+
+.dashboard-top {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 0 auto 28px;
+
+}
+
+
+
+.dashboard-top h2 {
+
+    font: 800 34px "Plus Jakarta Sans", sans-serif;
+
+    margin: 7px 0;
+
+}
+
+
+
+.dashboard-top p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+
+.dash-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.dash-actions button {
+
+    border: 0;
+
+    background: #111827;
+
+    color: #fff;
+
+    border-radius: 9px;
+
+    padding: 11px 14px;
+
+    font-weight: 800;
+
+}
+
+
+
+.dash-actions .outline-btn {
+
+    background: #fff;
+
+    color: #111827;
+
+    border: 1px solid var(--line);
+
+}
+
+
+
+.dashboard-grid {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 2fr 0.8fr 0.8fr 1.1fr;
+
+    gap: 12px;
+
+}
+
+.dashboard-grid > .dash-card {
+
+    min-width: 0;
+
+    width: 100%;
+
+}
+
+
+
+.dash-card {
+
+    min-width: 0;
+
+    background: #fff;
+
+    border: 1px solid var(--line);
+
+    border-radius: 17px;
+
+    padding: 22px;
+
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+
+}
+
+
+
+.destination-hero {
+
+    background: #111827;
+
+    color: #fff;
+
+    min-height: 150px;
+
+}
+
+
+
+.destination-hero .mini-label {
+
+    color: #a5b4fc;
+
+}
+
+.destination-hero h1 {
+
+    font: 800 34px "Plus Jakarta Sans", sans-serif;
+
+    margin: 7px 0;
+
+}
+
+
+
+.destination-hero p {
+
+    color: #cbd5e1;
+
+}
+
+
+
+.metric {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+
+.metric span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #94a3b8;
+
+}
+
+.metric strong {
+
+    font: 800 28px "Plus Jakarta Sans", sans-serif;
+
+    margin-top: 7px;
+
+}
+
+
+
+.metric small {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 3px;
+
+}
+
+
+
+.tag-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 14px;
+
+}
+
+.tag-row span {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    padding: 6px 8px;
+
+    border-radius: 7px;
+
+}
+
+
+
+.destination-hero .tag-row span {
+
+    background: #334155;
+
+    color: #e0e7ff;
+
+}
+
+
+
+.workspace-grid {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 20px auto;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 16px;
+
+}
+
+.workspace-grid > .dash-card {
+
+    min-width: 0;
+
+    width: 100%;
+
+}
+
+
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+
+
+    .workspace-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+
+@media (max-width: 700px) {
+
+    .dashboard-grid,
+
+    .workspace-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+
+
+
+.large {
+
+    min-height: 350px;
+
+}
+
+.card-title {
+
+    margin-bottom: 18px;
+
+}
+
+
+
+.card-title h3 {
+
+    font: 800 18px "Plus Jakarta Sans", sans-serif;
+
+}
+
+
+
+.card-title span {
+
+    font-size: 9px;
+
+    color: var(--brand);
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+
+.day-row {
+
+    display: grid;
+
+    grid-template-columns: 45px 1fr;
+
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+
+
+.day-number {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: var(--brand);
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+
+.day-row h4 {
+
+    font-size: 13px;
+
+    margin-bottom: 6px;
+
+}
+
+
+
+.day-row p {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin: 4px 0;
+
+}
+
+
+
+.budget-row {
+
+    margin: 17px 0;
+
+}
+
+.budget-row > div:first-child {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+}
+
+
+
+.budget-row span {
+
+    color: var(--muted);
+
+}
+
+
+
+.budget-row b {
+
+    font-size: 11px;
+
+}
+
+
+
+.bar {
+
+    height: 6px;
+
+    background: #eef2f7;
+
+    border-radius: 9px;
+
+    margin-top: 7px;
+
+    overflow: hidden;
+
+}
+
+.bar i {
+
+    display: block;
+
+    height: 100%;
+
+    background: #6366f1;
+
+    border-radius: 9px;
+
+}
+
+
+
+.budget-total {
+
+    border-top: 1px solid var(--line);
+
+    padding-top: 15px;
+
+    margin-top: 18px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+}
+
+
+
+.info-list div {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border-bottom: 1px solid var(--line);
+
+    padding: 28px 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.info-list span,
+
+.muted {
+
+    color: var(--muted);
+
+}
+
+
+
+.info-list b {
+
+    text-align: right;
+
+    line-height: 1.6;
+
+}
+
+
+
+.check-list {
+
+    list-style: none;
+
+}
+
+
+
+.check-list li {
+
+    font-size: 11px;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid var(--line);
+
+    color: #475569;
+
+}
+
+
+
+.tips-card {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 12px auto;
+
+}
+
+.tips-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+
+
+.tips-grid div {
+
+    background: #f8fafc;
+
+    border-radius: 11px;
+
+    padding: 14px;
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+
+.tips-grid span {
+
+    color: var(--brand);
+
+}
+
+
+
+.tips-grid p {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #475569;
+
+}
+
+/* =========================
+
+   Weather
+
+   ========================= */
+
+
+
+.weather-card {
+
+    min-height: 100%;
+
+}
+
+
+
+.weather-main {
+
+    padding-top: 5px;
+
+}
+
+
+
+.weather-temp {
+
+    font: 800 34px "Plus Jakarta Sans", sans-serif;
+
+}
+
+
+
+.weather-desc {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+.weather-meta {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+}
+
+
+
+.weather-meta div {
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    padding: 11px;
+
+}
+
+
+
+.weather-meta span {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: var(--muted);
+
+}
+
+
+
+.weather-meta b {
+
+    display: block;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+
+}
+
+
+
+/* =========================
+
+   Chat
+
+   ========================= */
+
+
+
+.chat-fab {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    background: #111827;
+
+    color: #fff;
+
+    padding: 13px 17px;
+
+    border-radius: 13px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+
+    cursor: pointer;
+
+    z-index: 30;
+
+}
+
+
+
+.chat-fab span {
+
+    margin-left: 7px;
+
+    color: #a5b4fc;
+
+}
+
+.chat-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.4);
+
+    z-index: 50;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+}
+
+
+
+.chat-box {
+
+    width: min(430px, 92vw);
+
+    background: #fff;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+
+}
+
+
+
+.chat-head {
+
+    padding: 16px 18px;
+
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+
+    justify-content: space-between;
+
+}
+
+.chat-head b,
+
+.chat-head small {
+
+    display: block;
+
+}
+
+
+
+.chat-head small {
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    margin-top: 3px;
+
+}
+
+
+
+.chat-head button {
+
+    border: 0;
+
+    background: none;
+
+    font-size: 23px;
+
+}
+
+
+
+.chat-messages {
+
+    height: 310px;
+
+    overflow: auto;
+
+    padding: 16px;
+
+}
+
+.bot-msg,
+
+.user-msg {
+
+    max-width: 85%;
+
+    padding: 10px 12px;
+
+    border-radius: 11px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    margin-bottom: 9px;
+
+}
+
+
+
+.bot-msg {
+
+    background: #f1f5f9;
+
+}
+
+
+
+.user-msg {
+
+    background: #111827;
+
+    color: #fff;
+
+    margin-left: auto;
+
+}
+
+
+
+.chat-input {
+
+    display: flex;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--line);
+
+    gap: 8px;
+
+}
+
+.chat-input input {
+
+    border: 0;
+
+    background: #f8fafc;
+
+}
+
+
+
+.chat-input button {
+
+    width: 45px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: #111827;
+
+    color: #fff;
+
+}
+
+
+
+/* =========================
+
+   Emergency & Safety
+
+   ========================= */
+
+
+
+.emergency-btn {
+
+    border: 0;
+
+    background: #b91c1c !important;
+
+    color: #fff !important;
+
+    border-radius: 9px;
+
+    padding: 11px 14px;
+
+    font-weight: 800;
+
+    box-shadow: 0 6px 18px rgba(185, 28, 28, 0.18);
+
+}
+
+
+
+.emergency-card {
+
+    border-color: #fecaca;
+
+    background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
+
+}
+
+.emergency-card .card-title h3 {
+
+    color: #991b1b;
+
+}
+
+
+
+.emergency-note {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #64748b;
+
+    margin: -5px 0 13px;
+
+}
+
+
+
+.emergency-call,
+
+.tourist-call {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    text-decoration: none;
+
+    border-radius: 11px;
+
+    padding: 11px 12px;
+
+    margin-top: 8px;
+
+}
+
+
+
+.emergency-call {
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+    border: 1px solid #fecaca;
+
+}
+
+.tourist-call {
+
+    background: #f1f5f9;
+
+    color: #334155;
+
+    border: 1px solid #e2e8f0;
+
+}
+
+
+
+.emergency-call span,
+
+.tourist-call span {
+
+    font-weight: 800;
+
+    font-size: 16px;
+
+}
+
+
+
+.emergency-call small,
+
+.tourist-call small {
+
+    font-size: 9px;
+
+    color: #64748b;
+
+    text-align: right;
+
+    margin-left: 10px;
+
+}
+
+.safety-details-btn {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    border: 1px solid #fecaca;
+
+    background: #fff;
+
+    color: #991b1b;
+
+    border-radius: 9px;
+
+    padding: 10px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+}
+
+
+
+.emergency-modal-box {
+
+    max-height: 90vh;
+
+    overflow: auto;
+
+}
+
+
+
+.emergency-modal-content {
+
+    padding: 18px;
+
+}
+
+
+
+.safety-alert {
+
+    background: #fff1f2;
+
+    border: 1px solid #fecdd3;
+
+    border-radius: 13px;
+
+    padding: 16px;
+
+}
+
+
+
+.safety-alert strong {
+
+    font-size: 15px;
+
+    color: #9f1239;
+
+}
+
+.safety-alert p {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #475569;
+
+    margin: 7px 0 12px;
+
+}
+
+
+
+.emergency-big-call {
+
+    display: block;
+
+    text-align: center;
+
+    background: #b91c1c;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    padding: 13px;
+
+    font-weight: 800;
+
+}
+
+.safety-contact {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 13px;
+
+    margin-top: 10px;
+
+}
+
+
+
+.safety-contact div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+
+.safety-contact strong {
+
+    font-size: 12px;
+
+}
+
+
+
+.safety-contact span {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+}
+
+.safety-contact small {
+
+    font-size: 9px;
+
+    line-height: 1.4;
+
+    color: #64748b;
+
+}
+
+
+
+.safety-contact a {
+
+    background: #111827;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    padding: 8px 11px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+
+.safety-source {
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+    color: #64748b;
+
+    margin-top: 13px;
+
+}
+
+/* =========================
+
+   Clothing
+
+   ========================= */
+
+
+
+#clothing {
+
+    margin-top: 4px;
+
+}
+
+
+
+#clothing li {
+
+    list-style: none;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--line);
+
+    color: #475569;
+
+    line-height: 1.5;
+
+}
+
+
+
+#clothing li:last-child {
+
+    border-bottom: none;
+
+}
+
+
+
+/* =========================
+
+   Footer
+
+   ========================= */
+
+
+
+footer {
+
+    padding: 45px 8%;
+
+    border-top: 1px solid var(--line);
+
+}
+
+footer p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin: 8px 0;
+
+}
+
+
+
+footer small {
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+}
+
+
+
+/* =========================
+
+   Responsive
+
+   ========================= */
+
+
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+
+
+}
+
+@media (max-width: 900px) {
+
+    .companion-grid,
+
+    .feature-grid,
+
+    .recommendation-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+
+    .dashboard-top {
+
+        flex-direction: column;
+
+    }
+
+
+
+    .tips-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .hero-stats {
+
+        gap: 20px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        padding: 0 5%;
+
+    }
+
+
+
+    .hero {
+
+        padding: 75px 6%;
+
+    }
+
+
+
+    .hero h1 {
+
+        letter-spacing: -2px;
+
+    }
+
+
+
+    .planner-shell,
+
+    .features {
+
+        padding: 65px 5%;
+
+    }
+
+
+
+    .companion-grid,
+
+    .recommendation-grid,
+
+    .feature-grid,
+
+    .form-grid,
+
+    .mode-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .planner-card {
+
+        padding: 22px;
+
+    }
+
+     .dashboard {
+
+        padding: 28px 4% 70px;
+
+    }
+
+
+
+    .dashboard-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .dashboard-top {
+
+        flex-direction: column;
+
+    }
+
+
+
+    .dash-actions {
+
+        width: 100%;
+
+        flex-wrap: wrap;
+
+    }
+
+
+
+    .safety {
+
+        width: calc(100% - 10%);
+
+        margin: 20px 5% 70px;
+
+        padding: 28px;
+
+        flex-direction: column;
+
+    }
+
+     .hero-stats {
+
+        flex-direction: column;
+
+        gap: 14px;
+
+    }
+
+
+
+    .emergency-call,
+
+    .tourist-call {
+
+        align-items: flex-start;
+
+        gap: 8px;
+
+        flex-direction: column;
+
+    }
+
+
+
+    .emergency-call small,
+
+    .tourist-call small {
+
+        text-align: left;
+
+        margin-left: 0;
+
+    }
+
+
+
+    .safety-contact {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+
+/* Transport Planner */
+
+#transport-search {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 60px auto;
+
+    padding: 40px 24px;
+
+    position: relative;
+
+    visibility: visible;
+
+    opacity: 1;
+
+}
+
+
+
+#transport-search .planner-card {
+
+    display: grid;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    background: var(--card, #ffffff);
+
+    border: 1px solid #e5e7eb;
+
+}
+
+
+
+#transport-search .field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+#transport-search input,
+
+#transport-search select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    font: inherit;
+
+}
+
+
+
+#transport-search #transportResults {
+
+    margin-top: 12px;
+
+}
+
+
+
+
+
+/* TravelAI Transport Results */
+
+.transport-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 18px 0;
+
+}
+
+
+
+.transport-links p {
+
+    margin: 0;
+
+}
+
+
+
+.transport-links a {
+
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+
+}
+
+
+
+.transport-links a:hover {
+
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+}
+
+
+
+.transport-note {
+
+    font-size: 13px;
+
+    opacity: 0.8;
+
+    margin-top: 12px;
+
+}
+
+/* TravelAI Weather Alerts */
+
+.weather-alerts {
+
+    margin-top: 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+
+.weather-alerts p {
+
+    margin: 0;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #fff4d6;
+
+    border: 1px solid #f5c451;
+
+    color: #7a4b00;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    font-weight: 500;
+
+}
+
+
+
+/* TravelAI - 7-Day Weather Forecast */
+
+
+
+.forecast-section {
+
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+
+}
+
+.forecast-section h4 {
+
+    margin: 0 0 14px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+
+.weather-forecast {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+}
+
+
+
+.forecast-day {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 14px 12px;
+
+    border: 1px solid rgba(128, 128, 128, 0.18);
+
+    border-radius: 12px;
+
+    background: rgba(128, 128, 128, 0.05);
+
+    min-width: 0;
+
+}
+
+.forecast-day strong {
+
+    font-size: 13px;
+
+}
+
+
+
+.forecast-day span {
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    min-height: 32px;
+
+}
+
+
+
+.forecast-day b {
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+}
+
+
+
+.forecast-day small {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+
+@media (max-width: 480px) {
+
+    .weather-forecast {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* Restore space in the Stay & transport card */
+
+.workspace-grid > .dash-card {
+
+    min-width: 0;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+}
+
+/* Balanced dashboard support cards */
+
+.support-grid {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 16px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    align-items: stretch;
+
+}
+
+.support-grid > .dash-card {
+
+    min-width: 0;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+}
+
+.support-grid .check-list {
+
+    margin: 8px 0 0;
+
+    padding: 0;
+
+}
+
+.support-grid .check-list li {
+
+    padding: 11px 0;
+
+    line-height: 1.55;
+
+}
+
+.tips-card {
+
+    margin: 16px auto 0;
+
+}
+
+@media (max-width: 700px) {
+
+    .support-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+    }
+
+
+
+    .tips-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* Supporting dashboard cards */
+
+.support-grid {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 20px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: stretch;
+
+}
+
+
+
+.support-grid > .dash-card {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+
+.tips-card {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 20px auto;
+
+}
+
+
+
+@media (max-width: 700px) {
+
+    .support-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+
+/* Balanced side-by-side dashboard cards */
+
+@media (min-width: 701px) {
+
+    .workspace-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+
+    }
+
+}
+
+/* ==========================================================
+   TRAVELAI — PREMIUM VISUAL REFRESH
+   Appended overrides: preserves existing layout and behavior
+   ========================================================== */
+:root {
+    --ink: #111827;
+    --muted: #64748b;
+    --line: #e4e7f0;
+    --soft: #f5f6fc;
+    --brand: #6558e8;
+    --brand2: #7c3aed;
+    --travel-teal: #16b8a6;
+    --travel-navy: #111a35;
+    --travel-lavender: #f0efff;
+}
+
+body {
+    color: var(--ink);
+    background: #f5f7fc;
+}
+
+.navbar {
+    background: rgba(255,255,255,.92);
+    border-bottom: 1px solid #e6e8f2;
+    box-shadow: 0 4px 24px rgba(25,35,75,.045);
+}
+
+.brand span:last-child span { color: var(--brand); }
+.ask-btn, .outline-btn {
+    border-color: #dfe2f2;
+    background: #fff;
+    transition: .2s ease;
+}
+.ask-btn:hover, .outline-btn:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+    transform: translateY(-1px);
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 0 0 34px 34px;
+    background: radial-gradient(circle at 82% 20%, rgba(115,95,255,.24), transparent 30%),
+                radial-gradient(circle at 12% 85%, rgba(22,184,166,.16), transparent 28%),
+                linear-gradient(125deg, #101a38 0%, #25245d 55%, #5142a9 100%);
+    color: #fff;
+    max-width: none;
+    padding-left: max(8%, calc((100% - 1100px)/2));
+    padding-right: max(8%, calc((100% - 1100px)/2));
+}
+.hero .eyebrow, .hero .section-label { color: #a9a2ff; }
+.hero h1, .hero p, .hero .hero-stats strong { color: #fff; }
+.hero p { color: #d8dcf5; }
+.hero .hero-stats small { color: #c4c9e6; }
+.hero h1 span { color: #a9f0e5; }
+
+.primary-btn, .wide-btn {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(110deg, #6558e8, #8b5cf6);
+    box-shadow: 0 9px 22px rgba(101,88,232,.24);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.primary-btn:hover, .wide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 26px rgba(101,88,232,.3);
+    filter: saturate(1.12);
+}
+
+.planner-shell { background: transparent; }
+.planner-shell > h2 span, .features h2 span, .safety h2 span { color: var(--brand); }
+.planner-card, .dash-card, .feature-card {
+    border: 1px solid #e7e9f3;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(25,35,75,.055);
+}
+.planner-card { box-shadow: 0 14px 38px rgba(35,39,90,.07); }
+
+.companion, .mode-card, .experience-grid button, .choices button {
+    border: 1px solid #e5e7f2;
+    background: #fbfbff;
+    transition: .2s ease;
+}
+.companion:hover, .mode-card:hover, .experience-grid button:hover, .choices button:hover {
+    border-color: #aaa2ff;
+    background: #f5f3ff;
+    transform: translateY(-2px);
+}
+.companion.selected, .mode-card.selected, .experience-grid button.selected, .choices button.selected {
+    border-color: var(--brand);
+    background: #f0efff;
+    color: #5144cf;
+    box-shadow: 0 0 0 3px rgba(101,88,232,.09);
+}
+.step.active b { background: var(--brand); color: #fff; }
+.field input:focus, .field textarea:focus, input:focus, textarea:focus {
+    border-color: var(--brand);
+    outline: 3px solid rgba(101,88,232,.10);
+}
+
+.dashboard { background: #f5f7fc; }
+.dashboard-top h2 { color: var(--travel-navy); }
+.dashboard-grid .dash-card, .workspace-grid > .dash-card, .support-grid > .dash-card, .tips-card {
+    border: 1px solid #e5e8f2;
+    border-radius: 19px;
+    box-shadow: 0 9px 26px rgba(27,37,78,.055);
+}
+.destination-hero {
+    color: #fff;
+    background: linear-gradient(125deg, #151e42, #4d45a8) !important;
+}
+.destination-hero h1, .destination-hero p { color: #fff; }
+.destination-hero .mini-label { color: #b9b4ff; }
+.metric { background: linear-gradient(145deg, #fff, #f5f4ff); }
+.metric:nth-child(3) { background: linear-gradient(145deg, #fff, #effbf9); }
+.metric strong { color: var(--brand); }
+.metric:nth-child(3) strong { color: #0f9f91; }
+
+.card-title h3 { color: #18213b; }
+.card-title span, .mini-label { color: var(--brand); }
+.day-number { background: #efefff; color: #5b50d6; }
+.day-row { border-bottom-color: #e8eaf2; }
+.day-row h4 { color: #17213b; }
+.day-row p { color: #64748b; }
+
+.weather-card {
+    background: linear-gradient(155deg, #fff 0%, #f1fbfa 100%);
+    border-top: 3px solid var(--travel-teal) !important;
+}
+.weather-temperature { color: #119b90; }
+.weather-details > div {
+    background: #e9f8f6;
+    border: 1px solid #d5f0eb;
+    border-radius: 12px;
+    padding: 12px;
+}
+.weather-details b { color: #087f77; }
+.weather-forecast { gap: 10px; }
+.forecast-day {
+    border: 1px solid #e0e7ee;
+    background: #fff;
+    border-radius: 14px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.forecast-day:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(15,118,110,.09);
+}
+
+.budget-row .bar { background: #eeedff; }
+.budget-row .bar i { background: linear-gradient(90deg, #6558e8, #16b8a6); border-radius: inherit; }
+.budget-total { background: #f1f0ff; border-radius: 12px; }
+.budget-total b { color: var(--brand); }
+.info-list > div { border-bottom: 1px solid #edf0f5; }
+.info-list b { color: #33406b; }
+
+.feature-card { transition: transform .2s ease, box-shadow .2s ease; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(35,39,90,.10); }
+.feature-card > div:first-child { color: var(--brand); }
+.safety { border-radius: 24px; background: linear-gradient(120deg, #eef0ff, #e9faf7); }
+
+.chat-fab, .chat-head { background: linear-gradient(110deg, #151e42, #5145b5); }
+.chat-box { border: 1px solid #e4e6f0; box-shadow: 0 20px 60px rgba(17,24,39,.2); }
+.user-msg { background: #efefff; color: #3f36a8; }
+.bot-msg { background: #f2faf9; }
+.emergency-btn { background: #fff1f1; color: #c43b4b; border: 1px solid #ffd8dc; }
+
+/* Keep the itinerary and weather cards in equal columns on desktop. */
+@media (min-width: 701px) {
+    .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 700px) {
+    .hero { border-radius: 0 0 24px 24px; }
+    .workspace-grid { grid-template-columns: 1fr; }
+}
+
+body {
+    background: #e8eaff !important;
+}
+
+/* ===== TRAVELAI BLUE THEME ===== */
+
+body {
+    background: #eaf2ff !important;
+}
+
+.planner-shell,
+.dashboard {
+    background: #eaf2ff !important;
+}
+
+.features {
+    background: #eaf2ff;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.96);
+}
+
+/* ===== SAFETY SECTION ===== */
+
+.safety {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(120deg, #172554, #3730a3, #5145b5) !important;
+    color: #ffffff !important;
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(37, 56, 120, 0.18);
+}
+
+.safety .section-label {
+    color: #a5d8ff !important;
+}
+
+.safety h2 {
+    color: #ffffff !important;
+}
+
+.safety h2 span {
+    color: #8de8dc !important;
+}
+
+.safety p {
+    color: #e0eaff !important;
+    line-height: 1.8;
+}
+
+/* ===== TRAVELAI SAFETY SECTION FIX ===== */
+
+.safety {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    min-height: 190px;
+    margin: 40px auto 80px !important;
+    padding: 45px !important;
+    gap: 25px;
+    align-items: center;
+    border-radius: 25px !important;
+    background: linear-gradient(120deg, #172554, #3730a3, #5145b5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 18px 40px rgba(37, 56, 120, 0.18);
+}
+
+.safety .safety-icon {
+    font-size: 48px;
+}
+
+.safety .section-label {
+    color: #a5d8ff !important;
+}
+
+.safety h2 {
+    color: #ffffff !important;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.safety h2 span {
+    color: #8de8dc !important;
+}
+
+.safety p {
+    color: #e0eaff !important;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+@media (max-width: 600px) {
+    .safety {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px !important;
+    }
+}
+
+
+/* =========================================
+   TRAVELAI — PREMIUM DASHBOARD ENHANCEMENT
+   ========================================= */
+
+/* Dashboard background */
+.dashboard {
+    background:
+        radial-gradient(circle at 5% 5%, rgba(124, 116, 255, 0.10), transparent 28%),
+        radial-gradient(circle at 95% 15%, rgba(22, 184, 166, 0.09), transparent 25%),
+        #eaf2ff !important;
+}
+
+/* Dashboard heading */
+.dashboard-top h2 {
+    color: #172554;
+    letter-spacing: -1px;
+}
+
+.dashboard-top p {
+    color: #64748b;
+}
+
+/* All dashboard cards */
+.dashboard .dash-card {
+    border: 1px solid rgba(199, 210, 254, 0.65);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 25px rgba(37, 56, 120, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard .dash-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(37, 56, 120, 0.11);
+}
+
+/* Destination card */
+.destination-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.45), transparent 35%),
+        linear-gradient(130deg, #111d43, #3730a3, #5145b5) !important;
+    border: none !important;
+    box-shadow: 0 15px 32px rgba(55, 48, 163, 0.20) !important;
+}
+
+.destination-hero .tag-row span {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e0e7ff;
+}
+
+/* Trip statistics */
+.dashboard-grid .metric {
+    border: 1px solid #e0e7ff;
+    background: linear-gradient(145deg, #ffffff, #f0efff);
+    border-radius: 20px;
+}
+
+.dashboard-grid .metric:nth-child(3) {
+    background: linear-gradient(145deg, #ffffff, #e9faf7);
+}
+
+.dashboard-grid .metric:nth-child(4) {
+    background: linear-gradient(145deg, #ffffff, #eff6ff);
+}
+
+.metric strong {
+    color: #5546d8;
+}
+
+.metric:nth-child(3) strong {
+    color: #0f9f91;
+}
+
+/* Itinerary card */
+.day-number {
+    background: linear-gradient(135deg, #e9e8ff, #dce7ff);
+    color: #5145b5;
+    border-radius: 12px;
+}
+
+.day-row {
+    border-bottom: 1px solid #edf0fa;
+}
+
+.day-row:last-child {
+    border-bottom: none;
+}
+
+/* Weather card — actual existing class names */
+.weather-card {
+    background: linear-gradient(145deg, #ffffff, #edfbf9) !important;
+    border-top: 4px solid #16b8a6 !important;
+}
+
+.weather-temp {
+    color: #07877e;
+}
+
+.weather-meta div {
+    background: #e5f7f4;
+    border: 1px solid #d2eee8;
+    border-radius: 12px;
+}
+
+/* Forecast cards */
+.forecast-day {
+    background: #ffffff;
+    border: 1px solid #dfe8f2;
+    border-radius: 13px;
+}
+
+.forecast-day strong {
+    color: #26345a;
+}
+
+/* Budget card */
+.bar {
+    background: #eeedff;
+    height: 8px;
+}
+
+.bar i {
+    background: linear-gradient(90deg, #6558e8, #16b8a6);
+}
+
+.budget-total {
+    background: #f0efff;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+/* Dashboard section titles */
+.card-title h3 {
+    color: #172554;
+}
+
+.card-title span {
+    color: #6558e8;
+}
+
+/* Support cards */
+.support-grid .dash-card {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+    .dashboard .dash-card:hover {
+        transform: none;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   TRAVELAI DASHBOARD — VISUAL REDESIGN
+   Targets the exact classes in index.html
+========================================== */
+
+#dashboard {
+    background: linear-gradient(145deg, #f1f5ff 0%, #f8faff 48%, #f0fdfa 100%);
+    padding: 38px 5%;
+    color: #172554;
+    min-height: 100vh;
+}
+
+/* Dashboard heading */
+#dashboard .dashboard-top {
+    max-width: 1450px;
+    margin: 0 auto 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#dashboard .dashboard-top h2 {
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    color: #172554;
+    margin: 8px 0;
+    letter-spacing: -1px;
+}
+
+#dashboard .dashboard-top p {
+    color: #64748b;
+    margin: 0;
+}
+
+#dashboard .section-label {
+    color: #6d5ce8;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+#dashboard .dash-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#dashboard .dash-actions button {
+    border-radius: 12px;
+    padding: 12px 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#dashboard .dash-actions button:hover {
+    transform: translateY(-2px);
+}
+
+/* Main dashboard cards */
+#dashboard .dash-card {
+    background: rgba(255, 255, 255, .94);
+    border: 1px solid #e3e9f7;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 28px rgba(39, 54, 105, .07);
+    transition: transform .25s ease, box-shadow .25s ease;
+    min-width: 0;
+}
+
+#dashboard .dash-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(39, 54, 105, .12);
+}
+
+/* Destination and trip metrics */
+#dashboard .dashboard-grid {
+    max-width: 1450px;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 16px;
+}
+
+#dashboard .destination-hero {
+    background: linear-gradient(135deg, #302b80 0%, #635bdb 55%, #8176ed 100%);
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    min-height: 175px;
+}
+
+#dashboard .destination-hero::after {
+    content: "✈";
+    position: absolute;
+    right: 22px;
+    bottom: -22px;
+    font-size: 110px;
+    opacity: .12;
+    transform: rotate(-15deg);
+}
+
+#dashboard .destination-hero .mini-label {
+    color: #c7d2fe;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#dashboard .destination-hero h1 {
+    color: white;
+    font-size: clamp(27px, 3vw, 40px);
+    margin: 13px 0 5px;
+    position: relative;
+    z-index: 1;
+}
+
+#dashboard .destination-hero p {
+    color: #e0e7ff;
+}
+
+#dashboard .destination-hero .tag-row {
+    position: relative;
+    z-index: 1;
+}
+
+#dashboard .destination-hero .tag-row span {
+    display: inline-block;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    border-radius: 30px;
+    padding: 5px 10px;
+    margin: 5px 5px 0 0;
+    font-size: 11px;
+}
+
+#dashboard .metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #f4f5ff);
+}
+
+#dashboard .metric:nth-child(2) {
+    border-top: 4px solid #7568e8;
+}
+
+#dashboard .metric:nth-child(3) {
+    border-top: 4px solid #0ea5a4;
+}
+
+#dashboard .metric:nth-child(4) {
+    border-top: 4px solid #f59e0b;
+}
+
+#dashboard .metric span {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+#dashboard .metric strong {
+    color: #312e81;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 12px 0 2px;
+}
+
+#dashboard .metric small {
+    color: #64748b;
+}
+
+/* Itinerary and weather layout */
+#dashboard .workspace-grid {
+    max-width: 1450px;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+#dashboard .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#dashboard .card-title h3 {
+    color: #1e1b4b;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+#dashboard .card-title > span {
+    background: #eeedff;
+    color: #6254ce;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Itinerary */
+#dashboard .day-row {
+    display: flex;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f7;
+}
+
+#dashboard .day-row:last-child {
+    border-bottom: none;
+}
+
+#dashboard .day-number {
+    background: linear-gradient(135deg, #6658dc, #9185f5);
+    color: white;
+    border-radius: 12px;
+    min-width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+#dashboard .day-row h4 {
+    margin: 2px 0 8px;
+    color: #312e81;
+    font-size: 15px;
+}
+
+#dashboard .day-row p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* Weather card — exact HTML class names */
+#dashboard .weather-card {
+    background: linear-gradient(150deg, #ffffff, #effaff);
+    border-color: #d7edf7;
+}
+
+#dashboard .weather-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #dff4ff, #e8eaff);
+    margin-bottom: 15px;
+}
+
+#dashboard .weather-temperature {
+    font-size: 43px;
+    font-weight: 800;
+    color: #245a9b;
+}
+
+#dashboard #weatherCondition {
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+#dashboard .weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#dashboard .weather-details > div {
+    background: white;
+    border: 1px solid #dcecf5;
+    padding: 14px;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#dashboard .weather-details span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+#dashboard .weather-details b {
+    color: #155e75;
+    font-size: 19px;
+}
+
+#dashboard .forecast-section h4 {
+    color: #1e3a8a;
+    margin: 20px 0 12px;
+}
+
+#dashboard .weather-forecast {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 9px;
+}
+
+#dashboard .forecast-day {
+    background: white;
+    border: 1px solid #dcecf5;
+    border-radius: 13px;
+    padding: 12px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+#dashboard .forecast-day strong {
+    color: #334155;
+    font-size: 12px;
+}
+
+#dashboard .forecast-day span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+#dashboard .forecast-day b {
+    color: #2563a5;
+    font-size: 12px;
+}
+
+#dashboard .forecast-day small {
+    color: #0891b2;
+    font-size: 10px;
+}
+
+/* Budget */
+#dashboard .budget-row {
+    margin: 18px 0;
+}
+
+#dashboard .budget-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: #475569;
+    font-size: 13px;
+}
+
+#dashboard .budget-row b {
+    color: #312e81;
+}
+
+#dashboard .budget-row .bar {
+    height: 9px;
+    border-radius: 20px;
+    background: #edf0fb;
+    overflow: hidden;
+}
+
+#dashboard .budget-row .bar i {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #6254dc, #13b8a6);
+}
+
+#dashboard .budget-total {
+    display: flex;
+    justify-content: space-between;
+    background: #f0efff;
+    padding: 15px;
+    border-radius: 13px;
+    color: #4338a8;
+    margin-top: 18px;
+}
+
+/* Stay and transport */
+#dashboard .info-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f7;
+}
+
+#dashboard .info-list > div:last-child {
+    border-bottom: none;
+}
+
+#dashboard .info-list span {
+    color: #64748b;
+}
+
+#dashboard .info-list b {
+    color: #312e81;
+}
+
+/* Safety, packing and personality cards */
+#dashboard .support-grid {
+    max-width: 1450px;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#dashboard .emergency-card {
+    background: linear-gradient(145deg, #fff7f7, #ffffff);
+    border-color: #fecaca;
+}
+
+#dashboard .emergency-card .card-title h3 {
+    color: #991b1b;
+}
+
+#dashboard .emergency-call,
+#dashboard .tourist-call {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+#dashboard .emergency-call {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#dashboard .tourist-call {
+    background: #fff1e8;
+    color: #9a3412;
+}
+
+#dashboard .emergency-call span,
+#dashboard .tourist-call span {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#dashboard .emergency-call small,
+#dashboard .tourist-call small {
+    font-size: 11px;
+}
+
+#dashboard .emergency-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#dashboard .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#dashboard .check-list li {
+    padding: 10px 0;
+    color: #475569;
+    border-bottom: 1px solid #edf0f7;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#dashboard .tag-row span {
+    display: inline-block;
+    background: #eeedff;
+    color: #5145b5;
+    padding: 7px 12px;
+    border-radius: 30px;
+    margin: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#dashboard .muted {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Travel intelligence */
+#dashboard .tips-card {
+    max-width: 1450px;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, #f1f0ff, #effbff);
+}
+
+#dashboard .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#dashboard .tips-grid > div {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid #e4e7fb;
+    border-radius: 13px;
+}
+
+#dashboard .tips-grid > div > span {
+    color: #7565df;
+    font-size: 20px;
+}
+
+#dashboard .tips-grid p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Floating AI button */
+#dashboard .chat-fab {
+    background: linear-gradient(135deg, #5045c7, #8068eb);
+    color: white;
+    box-shadow: 0 8px 25px rgba(80, 69, 199, .3);
+    border-radius: 30px;
+    font-weight: 800;
+}
+
+/* Responsive dashboard */
+@media (max-width: 900px) {
+    #dashboard .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #dashboard .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #dashboard {
+        padding: 24px 14px;
+    }
+
+    #dashboard .dashboard-grid,
+    #dashboard .support-grid,
+    #dashboard .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboard .dashboard-top {
+        align-items: flex-start;
+    }
+
+    #dashboard .dash-actions {
+        width: 100%;
+    }
+
+    #dashboard .dash-actions button {
+        flex: 1;
+    }
+
+    #dashboard .dash-card {
+        padding: 18px;
+    }
+
+    #dashboard .weather-forecast {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================
+   TRAVELAI — PREMIUM DASHBOARD UPGRADE V2
+========================================== */
+
+/* Dashboard background and spacing */
+#dashboard {
+    padding-top: 48px;
+    padding-bottom: 55px;
+}
+
+/* Header */
+#dashboard .dashboard-top {
+    padding-bottom: 12px;
+}
+
+#dashboard .dashboard-top h2 {
+    font-size: clamp(28px, 3vw, 39px);
+    letter-spacing: -1.5px;
+}
+
+#dashboard .dashboard-top p {
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+/* Dashboard action buttons */
+#dashboard .dash-actions button {
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    padding: 13px 19px;
+}
+
+#dashboard .dash-actions .emergency-btn {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: white;
+    border: none;
+    box-shadow: 0 5px 14px rgba(220, 38, 38, .2);
+}
+
+#dashboard .dash-actions button:not(.emergency-btn):not(.outline-btn) {
+    background: #172554;
+    color: white;
+    border: none;
+}
+
+#dashboard .dash-actions .outline-btn {
+    background: white;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+}
+
+/* Destination banner */
+#dashboard .destination-hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.17), transparent 30%),
+        linear-gradient(125deg, #211c65, #5142b8 65%, #7868e9);
+    box-shadow: 0 12px 28px rgba(63, 52, 155, .2);
+}
+
+#dashboard .destination-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+}
+
+#dashboard .destination-hero p {
+    font-size: 13px;
+}
+
+/* Metrics */
+#dashboard .metric {
+    position: relative;
+    overflow: hidden;
+}
+
+#dashboard .metric::after {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    right: -30px;
+    bottom: -35px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, .07);
+}
+
+#dashboard .metric strong {
+    font-size: 38px;
+}
+
+/* Itinerary — timeline appearance */
+#dashboard .workspace-grid:first-of-type > .dash-card:first-child {
+    background: linear-gradient(180deg, #ffffff, #fbfaff);
+}
+
+#dashboard .itinerary {
+    position: relative;
+}
+
+#dashboard .day-row {
+    position: relative;
+    padding: 20px 8px;
+    gap: 17px;
+    border-bottom: 1px solid #e9eaf5;
+}
+
+#dashboard .day-number {
+    min-width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #5145c7, #8978f2);
+    box-shadow: 0 5px 12px rgba(99, 82, 210, .2);
+    flex-shrink: 0;
+}
+
+#dashboard .day-row h4 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #28236f;
+}
+
+#dashboard .day-row p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Weather panel */
+#dashboard .weather-card {
+    background:
+        radial-gradient(circle at 90% 5%, rgba(34, 211, 238, .12), transparent 30%),
+        linear-gradient(145deg, #ffffff, #effaff);
+    border: 1px solid #ccecf5;
+    border-top: 4px solid #14b8a6;
+}
+
+#dashboard .weather-main {
+    background: linear-gradient(120deg, #d9f3ff, #e6e9ff);
+    border: 1px solid #d5e9fb;
+    padding: 23px;
+    min-height: 110px;
+}
+
+#dashboard .weather-temperature {
+    font-size: 53px;
+    letter-spacing: -2px;
+    color: #2456a5;
+    font-weight: 800;
+}
+
+#dashboard #weatherCondition {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#dashboard #weatherFeelsLike {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#dashboard .weather-details > div {
+    background: rgba(255,255,255,.9);
+    box-shadow: 0 3px 10px rgba(30, 64, 100, .04);
+}
+
+#dashboard .weather-alerts p {
+    background: #fff8e6;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 12px;
+}
+
+/* Forecast cards */
+#dashboard .weather-forecast {
+    gap: 10px;
+}
+
+#dashboard .forecast-day {
+    background: white;
+    border: 1px solid #dceaf3;
+    border-radius: 14px;
+    padding: 14px 8px;
+    transition: .2s ease;
+}
+
+#dashboard .forecast-day:hover {
+    transform: translateY(-3px);
+    border-color: #67c7d9;
+    box-shadow: 0 7px 15px rgba(14, 116, 144, .08);
+}
+
+/* Budget and stay cards */
+#dashboard .workspace-grid:not(:first-of-type) > .dash-card {
+    background: linear-gradient(145deg, #ffffff, #fafaff);
+}
+
+#dashboard .budget-total {
+    background: linear-gradient(100deg, #eeedff, #e5f8fa);
+    border: 1px solid #e0e7ff;
+}
+
+#dashboard .budget-row .bar {
+    height: 10px;
+}
+
+#dashboard .budget-row .bar i {
+    background: linear-gradient(90deg, #6555dc, #16b8a6);
+}
+
+/* Support cards */
+#dashboard .support-grid > .dash-card:nth-child(2) {
+    background: linear-gradient(145deg, #f5f3ff, #ffffff);
+}
+
+#dashboard .support-grid > .dash-card:nth-child(3) {
+    background: linear-gradient(145deg, #f0fdfa, #ffffff);
+}
+
+#dashboard .support-grid > .dash-card:nth-child(4) {
+    background: linear-gradient(145deg, #fff7ed, #ffffff);
+}
+
+#dashboard .support-grid .card-title {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0f7;
+}
+
+/* Travel intelligence */
+#dashboard .tips-card {
+    border: 1px solid #dddafa;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(129, 111, 235, .12), transparent 35%),
+        linear-gradient(130deg, #f2f0ff, #effaff);
+}
+
+#dashboard .tips-grid > div {
+    transition: .2s ease;
+}
+
+#dashboard .tips-grid > div:hover {
+    transform: translateY(-2px);
+    border-color: #b9b0f5;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, .07);
+}
+
+/* AI floating button */
+#dashboard .chat-fab {
+    padding: 15px 23px;
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, .3);
+}
+
+/* Smooth appearance */
+#dashboard .dash-card,
+#dashboard .metric,
+#dashboard .forecast-day {
+    transition: all .22s ease;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    #dashboard .destination-hero h1 {
+        font-size: 35px;
+    }
+
+    #dashboard .metric strong {
+        font-size: 30px;
+    }
+
+    #dashboard .weather-temperature {
+        font-size: 42px;
+    }
+
+    #dashboard .day-row {
+        padding: 16px 0;
+    }
+}
+
+/* ================= INTERACTIVE TRAVEL MAP ================= */
+
+.travel-map-card {
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid #e5eaf5;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(35, 55, 100, 0.07);
+}
+
+.travel-map-card .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.map-subtitle {
+    margin: 5px 0 0;
+    color: #8490a5;
+    font-size: 13px;
+}
+
+.map-live-label {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e9f9f1;
+    color: #15945b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#travelMap {
+    width: 100%;
+    height: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    z-index: 1;
+    background: #eaf0f8;
+}
+
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    color: #8490a5;
+    font-size: 12px;
+}
+
+.map-footer a {
+    color: #6955dc;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.map-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .travel-map-card {
+        padding: 15px;
+    }
+
+    #travelMap {
+        height: 300px;
+    }
+}
+
+/* NUMBERED TRAVELAI MAP MARKERS */
+.travelai-map-number {
+    background: transparent;
+    border: none;
+}
+
+.travelai-map-number span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6554e8, #4032b5);
+    color: white;
+    border: 3px solid white;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(55, 45, 150, 0.3);
+}
+
+
+/* FIX: Emergency popup header text visibility */
+#emergencyModal .chat-head {
+    background: linear-gradient(135deg, #172554, #5141b8) !important;
+    color: #ffffff !important;
+}
+
+#emergencyModal .chat-head b {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+#emergencyModal .chat-head small {
+    display: block;
+    color: #e0e7ff !important;
+    opacity: 1 !important;
+    margin-top: 5px;
+}
+
+#emergencyModal .chat-head button {
+    color: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   TRAVELAI — CROWD DENSITY FORECAST
+   ========================================= */
+
+.crowd-forecast-card {
+    width: 100%;
+    max-width: 1450px;
+    margin: 22px auto;
+    padding: 25px;
+    border: 1px solid #dfe5f5;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff, #f7f8ff);
+    box-shadow: 0 10px 30px rgba(37, 56, 120, .07);
+}
+
+.crowd-forecast-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.crowd-forecast-heading h3 {
+    color: #172554;
+    font: 800 20px "Plus Jakarta Sans", sans-serif;
+    margin: 5px 0;
+}
+
+.crowd-forecast-heading p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.crowd-forecast-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.crowd-forecast-controls input {
+    width: auto;
+    min-width: 145px;
+    padding: 10px 12px;
+    border: 1px solid #dce2f2;
+    border-radius: 9px;
+    color: #172554;
+}
+
+.crowd-forecast-controls button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    color: white;
+    background: linear-gradient(110deg, #6558e8, #5145b5);
+    font-weight: 700;
+}
+
+.crowd-best-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid #d9e8ff;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #eef2ff, #e8faf7);
+}
+
+.crowd-best-time small {
+    display: block;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.crowd-best-time strong {
+    display: block;
+    margin-top: 6px;
+    color: #3730a3;
+    font: 800 23px "Plus Jakarta Sans", sans-serif;
+}
+
+.crowd-average {
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.crowd-chart {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    align-items: end;
+    gap: 9px;
+    min-height: 220px;
+    padding: 18px 8px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.crowd-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    height: 190px;
+}
+
+.crowd-chart-value {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.crowd-chart-bar {
+    width: 100%;
+    max-width: 34px;
+    min-height: 5px;
+    border-radius: 8px 8px 3px 3px;
+    transition: height .3s ease;
+}
+
+.crowd-chart-time {
+    color: #64748b;
+    font-size: 9px;
+    white-space: nowrap;
+    transform: rotate(-35deg);
+    transform-origin: top center;
+    margin-top: 5px;
+}
+
+.crowd-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.crowd-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.crowd-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.crowd-disclaimer {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.crowd-loading,
+.crowd-error {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .crowd-forecast-card {
+        padding: 17px;
+    }
+
+    .crowd-chart {
+        gap: 4px;
+        overflow-x: auto;
+        min-width: 550px;
+    }
+
+    .crowd-forecast-card {
+        overflow-x: auto;
+    }
+
+    .crowd-best-time strong {
+        font-size: 19px;
+    }
+}
+
+
+/* TRAVEL SAFETY CARD SPACING */
+.destination-safety-card {
+    margin-top: 22px !important;
+    margin-bottom: 28px !important;
+}
+
+.destination-safety-card .section-label {
+    display: block;
+    margin-bottom: 9px;
+}
+
+.support-grid {
+    margin-top: 24px !important;
+}
+
+
+/* DESTINATION SAFETY VISUAL ENHANCEMENTS */
+
+/* Risk level colours */
+.safety-risk-badge.risk-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.safety-risk-badge.risk-moderate {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.safety-risk-badge.risk-high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Safety score circle */
+.safety-score-circle {
+    box-shadow: 0 5px 18px rgba(79, 70, 229, 0.12);
+    transition: transform 0.25s ease;
+}
+
+.safety-score-circle:hover {
+    transform: scale(1.05);
+}
+
+/* Better section separation */
+.safety-intelligence-grid > div {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+}
+
+/* Disclaimer readability */
+.safety-disclaimer {
+    border-left: 3px solid #64748b;
+}
+
+
+/* FINAL DESTINATION SAFETY CARD LAYOUT FIX */
+
+.destination-safety-card .safety-score-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding: 20px 0 !important;
+}
+
+.destination-safety-card .safety-score-circle {
+    width: 96px !important;
+    height: 96px !important;
+    min-width: 96px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    background: linear-gradient(135deg, #e0e7ff, #ede9fe) !important;
+    border: 5px solid #6955dc !important;
+    color: #172554 !important;
+    box-shadow: 0 5px 18px rgba(79, 70, 229, 0.12) !important;
+}
+
+.destination-safety-card .safety-score-circle strong {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+}
+
+.destination-safety-card .safety-score-circle small {
+    font-size: 11px !important;
+}
+
+.destination-safety-card .safety-intelligence-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    padding: 20px 0 !important;
+}
+
+.destination-safety-card .safety-intelligence-grid > div {
+    min-width: 0 !important;
+    padding: 18px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 12px !important;
+}
+
+.destination-safety-card .safety-risk-badge.risk-moderate {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.destination-safety-card .safety-risk-badge.risk-low {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.destination-safety-card .safety-risk-badge.risk-high {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+.destination-safety-card .safety-disclaimer {
+    margin-top: 12px !important;
+    padding: 14px !important;
+    border-left: 3px solid #64748b !important;
+    border-radius: 8px !important;
+    background: #f1f5f9 !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+}
+
+@media (max-width: 700px) {
+    .destination-safety-card .safety-intelligence-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* PREVENT FLOATING CHAT BUTTON FROM COVERING SAFETY DISCLAIMER */
+.destination-safety-card .safety-disclaimer {
+    padding-right: 175px !important;
+}
+
+@media (max-width: 700px) {
+    .destination-safety-card .safety-disclaimer {
+        padding-right: 14px !important;
+        padding-bottom: 65px !important;
+    }
+}
+
+
+/* =====================================
+   ADVANCED TRIP EXPENSE ANALYTICS
+===================================== */
+
+.expense-analytics {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5eaf2;
+}
+
+.expense-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.expense-heading h4 {
+    margin: 0;
+    color: #172554;
+    font-size: 16px;
+}
+
+.expense-heading > span {
+    font-size: 11px;
+    color: #6955dc;
+    background: #ede9fe;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.expense-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.expense-stat {
+    padding: 14px 10px;
+    border: 1px solid #e8edf5;
+    background: #f8fafc;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.expense-stat span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.expense-stat strong {
+    display: block;
+    color: #172554;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.expense-progress-section {
+    margin-top: 20px;
+}
+
+.expense-progress-section > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.expense-progress {
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+#expenseProgressBar {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#expenseBudgetMessage {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+.expense-entry {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #e8edf5;
+    background: #f8fafc;
+    border-radius: 13px;
+}
+
+.expense-entry h4,
+.expense-breakdown h4,
+.expense-history h4 {
+    color: #172554;
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.expense-entry input,
+.expense-entry select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: white;
+    color: #334155;
+    font-size: 13px;
+}
+
+.expense-entry button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    background: #6955dc;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.expense-entry button:hover {
+    background: #5140bd;
+}
+
+.expense-breakdown,
+.expense-history {
+    margin-top: 24px;
+}
+
+.expense-category-row {
+    margin-bottom: 15px;
+}
+
+.expense-category-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.expense-category-row strong {
+    color: #172554;
+}
+
+.expense-category-bar {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.expense-category-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #6955dc, #13b8a6);
+    border-radius: 20px;
+}
+
+.expense-history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.expense-history-row > div {
+    min-width: 0;
+}
+
+.expense-history-row strong,
+.expense-history-row small {
+    display: block;
+}
+
+.expense-history-row strong {
+    font-size: 13px;
+    color: #172554;
+    overflow-wrap: anywhere;
+}
+
+.expense-history-row small {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.expense-history-row > b {
+    color: #172554;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+@media (max-width: 450px) {
+    .expense-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   FULL-WIDTH EXPENSE ANALYTICS LAYOUT
+===================================== */
+
+.expense-analytics-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 24px;
+}
+
+.expense-analytics-card .expense-analytics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px 24px;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.expense-analytics-card .expense-heading,
+.expense-analytics-card .expense-summary-grid,
+.expense-analytics-card .expense-progress-section {
+    grid-column: 1 / -1;
+}
+
+.expense-analytics-card .expense-entry {
+    grid-column: 1;
+    grid-row: 4 / span 2;
+    margin-top: 0;
+}
+
+.expense-analytics-card .expense-breakdown {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 0;
+}
+
+.expense-analytics-card .expense-history {
+    grid-column: 2;
+    grid-row: 5;
+    margin-top: 0;
+}
+
+.expense-analytics-card .expense-summary-grid {
+    gap: 18px;
+}
+
+.expense-analytics-card .expense-stat {
+    padding: 20px;
+}
+
+.expense-analytics-card .expense-stat strong {
+    font-size: 19px;
+}
+
+@media (max-width: 700px) {
+    .expense-analytics-card .expense-analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-analytics-card .expense-heading,
+    .expense-analytics-card .expense-summary-grid,
+    .expense-analytics-card .expense-progress-section,
+    .expense-analytics-card .expense-entry,
+    .expense-analytics-card .expense-breakdown,
+    .expense-analytics-card .expense-history {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+
+/* EXPENSE ANALYTICS - FINAL DESKTOP ALIGNMENT */
+
+.expense-analytics-card .expense-analytics {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+    gap: 22px !important;
+}
+
+.expense-analytics-card .expense-heading,
+.expense-analytics-card .expense-summary-grid,
+.expense-analytics-card .expense-progress-section {
+    grid-column: 1 / -1 !important;
+}
+
+.expense-analytics-card .expense-entry {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    margin-top: 0 !important;
+}
+
+.expense-analytics-card .expense-breakdown {
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    margin-top: 0 !important;
+}
+
+.expense-analytics-card .expense-history {
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    margin-top: 0 !important;
+}
+
+@media (max-width: 700px) {
+    .expense-analytics-card .expense-analytics {
+        grid-template-columns: 1fr !important;
+    }
+
+    .expense-analytics-card .expense-heading,
+    .expense-analytics-card .expense-summary-grid,
+    .expense-analytics-card .expense-progress-section,
+    .expense-analytics-card .expense-entry,
+    .expense-analytics-card .expense-breakdown,
+    .expense-analytics-card .expense-history {
+        grid-column: 1 !important;
+    }
+}
+
+
+/* =========================================
+   EMERGENCY SOS LOCATION SHARING
+========================================= */
+
+.sos-location-card {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #dbe5f5;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f5f8ff, #f0fdfa);
+    box-shadow: 0 5px 18px rgba(30, 55, 100, 0.06);
+}
+
+.sos-card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.sos-card-heading strong {
+    color: #172554;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.sos-card-heading small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sos-location-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #3730a3, #6254d9);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sos-location-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.22);
+}
+
+.sos-location-status {
+    margin: 13px 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sos-location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 14px 0;
+    padding: 15px;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    background: #ecfdf5;
+}
+
+.sos-location-details strong {
+    color: #047857;
+    font-size: 13px;
+}
+
+.sos-location-details span {
+    color: #334155;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sos-location-details a {
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sos-location-details a:hover {
+    text-decoration: underline;
+}
+
+.sos-action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.sos-action-buttons button {
+    padding: 11px 10px;
+    border: 1px solid #d6dcf5;
+    border-radius: 9px;
+    background: white;
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sos-action-buttons button:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #818cf8;
+}
+
+.sos-action-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sos-disclaimer {
+    display: block;
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .sos-location-card {
+        padding: 15px;
+    }
+
+    .sos-action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Improve TravelAI chatbot header visibility */
+.chat-box .chat-head b {
+    color: #ffffff !important;
+}
+
+.chat-box .chat-head small {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.chat-box .chat-head button {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   RAILWAY QUICK SERVICES
+===================================== */
+
+.railway-quick-links {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid rgba(101, 221, 208, 0.2);
+    border-radius: 16px;
+    background: rgba(15, 139, 141, 0.07);
+}
+
+.railway-quick-links h3 {
+    margin-bottom: 8px;
+    color: #65DDD0;
+    font-size: 20px;
+}
+
+.railway-quick-links > p {
+    color: #b8cbd4;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.railway-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.railway-link-grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px;
+    border: 1px solid rgba(101, 221, 208, 0.16);
+    border-radius: 12px;
+    background: rgba(16, 36, 58, 0.75);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.railway-link-grid a:hover {
+    border-color: #65DDD0;
+    transform: translateY(-3px);
+    background: rgba(23, 68, 91, 0.9);
+}
+
+.railway-link-grid a small {
+    color: #b8cbd4;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.railway-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #9fb5c2;
+}
+
+@media (max-width: 600px) {
+    .railway-link-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .railway-quick-links {
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   GODAVARI EXPRESS SAMPLE TIMETABLE
+===================================== */
+
+.godavari-schedule {
+    margin-top: 22px;
+    padding: 24px;
+    border: 1px solid rgba(101, 221, 208, 0.25);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(23, 68, 91, 0.55),
+        rgba(16, 36, 58, 0.95)
+    );
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.godavari-header {
+    margin-bottom: 20px;
+}
+
+.godavari-tag {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(101, 221, 208, 0.13);
+    color: #65DDD0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.godavari-header h3 {
+    margin: 12px 0 5px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.godavari-header p {
+    color: #b8cbd4;
+    font-size: 13px;
+}
+
+.godavari-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 13px;
+    background: rgba(15, 139, 141, 0.12);
+    border: 1px solid rgba(101, 221, 208, 0.15);
+}
+
+.godavari-route div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.godavari-route strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.godavari-route small {
+    color: #65DDD0;
+    font-size: 11px;
+}
+
+.godavari-route > span {
+    color: #65DDD0;
+    font-size: 22px;
+}
+
+.godavari-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 18px 0 25px;
+}
+
+.godavari-stats div {
+    padding: 17px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.godavari-stats strong {
+    color: #65DDD0;
+    font-size: 23px;
+}
+
+.godavari-stats small {
+    color: #b8cbd4;
+    font-size: 12px;
+}
+
+.godavari-schedule h4 {
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.godavari-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(101, 221, 208, 0.16);
+    border-radius: 12px;
+}
+
+.godavari-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.godavari-table th {
+    padding: 13px 12px;
+    background: rgba(15, 139, 141, 0.22);
+    color: #65DDD0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.godavari-table td {
+    padding: 12px;
+    color: #e1edf1;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+}
+
+.godavari-table tbody tr:hover {
+    background: rgba(101, 221, 208, 0.07);
+}
+
+.godavari-disclaimer {
+    margin: 16px 0;
+    color: #a9bdc8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.godavari-qrail-link {
+    display: inline-block;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: #0F8B8D;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.godavari-qrail-link:hover {
+    background: #65DDD0;
+    color: #10243A;
+}
+
+@media (max-width: 600px) {
+    .godavari-schedule {
+        padding: 15px;
+    }
+
+    .godavari-route {
+        padding: 13px;
+    }
+
+    .godavari-route strong {
+        font-size: 12px;
+    }
+
+    .godavari-stats strong {
+        font-size: 20px;
+    }
+}
+
+/* GODAVARI OVERNIGHT JOURNEY INDICATOR */
+
+.godavari-overnight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(101, 221, 208, 0.22);
+    border-radius: 11px;
+    background: rgba(15, 139, 141, 0.10);
+    color: #65DDD0;
+    font-size: 13px;
+}
+
+.godavari-overnight span {
+    color: #b8cbd4;
+    font-size: 12px;
+}
+
+/* GODAVARI TIMETABLE DOWNLOAD BUTTON */
+
+.godavari-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 8px 10px 8px 0;
+    padding: 12px 17px;
+    border: 1px solid rgba(101, 221, 208, 0.35);
+    border-radius: 9px;
+    background: rgba(15, 139, 141, 0.15);
+    color: #65DDD0;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.godavari-download-btn:hover {
+    background: #65DDD0;
+    color: #10243A;
+    transform: translateY(-2px);
+}
+
+/* IMPORTANT STATIONS HIGHLIGHT */
+
+.godavari-table tbody tr.godavari-key-station {
+    background: rgba(15, 139, 141, 0.16);
+    border-left: 3px solid #65DDD0;
+}
+
+.godavari-table tbody tr.godavari-key-station td {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.station-highlight {
+    display: inline-block;
+    margin-left: 5px;
+    color: #65DDD0;
+    font-size: 12px;
+}
+
+/* =====================================
+   RAILWAY QUICK SERVICES - CONTRAST FIX
+===================================== */
+
+.railway-quick-links h3 {
+    color: #087F80;
+}
+
+.railway-quick-links > p {
+    color: #526B7A;
+}
+
+.railway-quick-links .railway-link-grid a {
+    color: #FFFFFF;
+}
+
+.railway-quick-links .railway-link-grid a small {
+    color: #E0EAF0;
+}
+
+.railway-quick-links .railway-note {
+    color: #526B7A;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* GODAVARI TIMETABLE LEGEND */
+
+.godavari-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+    padding: 12px 15px;
+    border: 1px solid rgba(101, 221, 208, 0.2);
+    border-radius: 10px;
+    background: rgba(15, 139, 141, 0.08);
+}
+
+.legend-star {
+    color: #0F8B8D;
+    font-size: 17px;
+}
+
+.godavari-legend strong {
+    color: #65DDD0;
+    font-size: 12px;
+}
+
+.legend-description {
+    color: #b8cbd4;
+    font-size: 12px;
+}
+
+/* =====================================
+   TRAVELAI DASHBOARD - COMPACT SCREENSHOT LAYOUT
+===================================== */
+
+/* Compact day-by-day itinerary */
+#dashboard .day-row {
+    padding: 10px 6px !important;
+    gap: 12px !important;
+}
+
+#dashboard .day-number {
+    min-width: 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 11px !important;
+}
+
+#dashboard .day-row h4 {
+    font-size: 14px !important;
+    margin-bottom: 6px !important;
+}
+
+#dashboard .day-row p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 5px !important;
+}
+
+/* Compact weather summary */
+#dashboard .weather-main {
+    padding: 15px !important;
+    min-height: 85px !important;
+}
+
+#dashboard .weather-temperature {
+    font-size: 42px !important;
+}
+
+/* Compact weather details */
+#dashboard .weather-details > div {
+    padding: 10px !important;
+}
+
+/* Compact 7-day forecast */
+#dashboard .forecast-section {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+}
+
+#dashboard .forecast-section h4 {
+    margin-bottom: 10px !important;
+}
+
+#dashboard .weather-forecast {
+    gap: 8px !important;
+}
+
+#dashboard .forecast-day {
+    padding: 9px 6px !important;
+    gap: 5px !important;
+    border-radius: 10px !important;
+}
+
+#dashboard .forecast-day strong {
+    font-size: 11px !important;
+}
+
+#dashboard .forecast-day span {
+    font-size: 10px !important;
+    min-height: auto !important;
+}
+
+#dashboard .forecast-day b {
+    font-size: 12px !important;
+}
+
+#dashboard .forecast-day small {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+}
+
+/* EXTRA COMPACT ITINERARY FOR SCREENSHOTS */
+
+#dashboard .day-row {
+    padding: 5px 4px !important;
+    gap: 10px !important;
+}
+
+#dashboard .day-number {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    font-size: 11px !important;
+}
+
+#dashboard .day-row h4 {
+    font-size: 13px !important;
+    margin: 0 0 3px !important;
+    line-height: 1.3 !important;
+}
+
+#dashboard .day-row p {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    margin: 0 0 3px !important;
+}
+
+#dashboard .day-row p:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* COMPACT DASHBOARD - READABILITY BALANCE */
+
+#dashboard .day-number {
+    font-size: 12px !important;
+}
+
+#dashboard .day-row h4 {
+    font-size: 14px !important;
+}
+
+#dashboard .day-row p {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+#dashboard .forecast-day strong {
+    font-size: 12px !important;
+}
+
+#dashboard .forecast-day span {
+    font-size: 11px !important;
+}
+
+#dashboard .forecast-day b {
+    font-size: 13px !important;
+}
+
+#dashboard .forecast-day small {
+    font-size: 11px !important;
+}
+
+/* =====================================
+   ITINERARY ACTIVITY TIME LABELS
+===================================== */
+
+#dashboard .itinerary-activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 4px !important;
+}
+
+#dashboard .activity-time {
+    display: inline-block;
+    min-width: 62px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(102, 88, 235, 0.10);
+    color: #6558D3;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#dashboard .itinerary-activity span:last-child {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+/* DISTINCT ITINERARY TIME LABEL COLORS */
+
+#dashboard .time-morning {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+}
+
+#dashboard .time-afternoon {
+    background: rgba(245, 158, 11, 0.12);
+    color: #B45309;
+}
+
+#dashboard .time-evening {
+    background: rgba(139, 92, 246, 0.12);
+    color: #7C3AED;
+}
+
+/* ITINERARY TIME LEGEND */
+
+#dashboard .itinerary-time-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 8px 0 12px;
+}
+
+#dashboard .itinerary-time-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+#dashboard .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+#dashboard .morning-dot {
+    background: #059669;
+}
+
+#dashboard .afternoon-dot {
+    background: #D97706;
+}
+
+#dashboard .evening-dot {
+    background: #7C3AED;
+}
+
+#dashboard .itinerary-time-note {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.4;
+}
